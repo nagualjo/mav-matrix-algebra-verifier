@@ -21,7 +21,8 @@ test("Capacitor y el laboratorio usan únicamente recursos locales", () => {
   assert.equal(config.server, undefined);
   const html = read("web/index.html");
   const resources = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]).filter(value => !value.startsWith("#"));
-  assert.deepEqual(resources.sort(), ["js/explorer.js", "js/fraction.js", "js/lab.js", "js/learning.js", "js/matrix.js", "js/practice-ui.js", "js/practice.js", "js/stats.js", "js/view.js", "lab.css"]);
+  assert.deepEqual(resources.sort(), ["icons/mav.svg", "js/explorer.js", "js/fraction.js", "js/lab.js", "js/learning.js",
+    "js/matrix.js", "js/practice-ui.js", "js/practice.js", "js/pwa.js", "js/stats.js", "js/view.js", "lab.css", "manifest.json"]);
   for (const resource of resources) assert.ok(fs.existsSync(path.join(root, "web", resource)));
   assert.match(html, /Content-Security-Policy/);
   for (const resource of resources.filter(value => value.endsWith(".js"))) {

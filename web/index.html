@@ -6,6 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'">
   <meta name="theme-color" content="#09090b">
   <title>MAV · Laboratorio de matrices</title>
+  <link rel="icon" href="icons/mav.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="lab.css">
   <script src="js/fraction.js" defer></script>
   <script src="js/matrix.js" defer></script>
@@ -16,6 +18,7 @@
   <script src="js/practice.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/practice-ui.js" defer></script>
+  <script src="js/pwa.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al laboratorio</a>
@@ -317,6 +320,11 @@
       </div></div>
     </section>
     <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <aside id="pwa-status" class="pwa-status" aria-label="Aplicación web" hidden>
+      <p id="pwa-message" role="status">Preparando acceso sin conexión.</p>
+      <button type="button" id="pwa-install" class="example-button" hidden>Instalar MAV</button>
+      <button type="button" id="pwa-update" class="example-button" hidden>Actualizar MAV</button>
+    </aside>
     <footer class="page-footer">
       <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
       <span>Los cálculos se realizan en tu dispositivo.</span>

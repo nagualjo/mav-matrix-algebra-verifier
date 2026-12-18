@@ -624,6 +624,7 @@ button:disabled { cursor: not-allowed; }
 .stat-line, .trend-line { padding: 6px 0; }
 .trend-line { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(80px, 2fr); align-items: center; gap: 10px; }
 progress { width: 100%; accent-color: var(--accent-strong); }
+.pwa-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; color: var(--muted); font-size: .84rem; }
 #simulation-progress:focus, #simulation-result:focus, #stats-content:focus, .app-view h1:focus { outline: none; }
 @media (max-width: 540px) {
   .app-nav { margin-bottom: 20px; }

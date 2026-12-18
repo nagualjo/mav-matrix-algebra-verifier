@@ -17,7 +17,7 @@ socket.addEventListener("open", () => {
     id: 1,
     method: "Runtime.evaluate",
     params: {
-      expression: "({result: document.getElementById('result').textContent, status: document.getElementById('status').textContent, origin: location.origin, resources: performance.getEntriesByType('resource').map(entry => entry.name)})",
+      expression: "({result: document.getElementById('determinant-value').textContent, status: document.getElementById('result-state').textContent, origin: location.origin, resources: performance.getEntriesByType('resource').map(entry => entry.name)})",
       returnByValue: true
     }
   }));
@@ -29,8 +29,8 @@ socket.addEventListener("message", (event) => {
   try {
     assert.equal(message.error, undefined);
     const value = message.result.result.value;
-    assert.equal(value.result, "9007199254740994");
-    assert.match(value.status, /BigInt/);
+    assert.equal(value.result, "5");
+    assert.equal(value.status, "Calculada");
     assert.equal(new URL(value.origin).hostname, "localhost");
     for (const resource of value.resources) {
       assert.equal(new URL(resource).hostname, "localhost");

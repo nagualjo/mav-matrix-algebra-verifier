@@ -7,3 +7,9 @@
 Tras la actualización, la auditoría completa informó de 12 avisos moderados y ninguno alto o crítico. Los avisos restantes pertenecen al árbol de herramientas de desarrollo, principalmente Electron Builder y sus dependencias. `npm audit --omit=dev` y la auditoría del paquete de Playwright informaron de cero avisos. El análisis de npm no cubre por sí solo Chromium ni el binario de Electron.
 
 Seguimos las versiones del empaquetador y revisaremos los avisos en cada actualización. Los paquetes descargados para compilar proceden de las fuentes oficiales. El cambio de versión mayor de `tar` se verificó con las compilaciones y pruebas de este hito. Revisaremos el override cuando el empaquetador actualice su dependencia.
+
+## M7 · Herramientas de accesibilidad
+
+Se añadieron `@axe-core/playwright` y `axe-core` 4.14.1 bajo MPL-2.0 en `tools/browser-audit/`. Son dependencias de desarrollo y no se incluyen en los recursos de la aplicación. Se verificó `npm ci` en una copia aislada.
+
+`npm audit` informó cero avisos para las herramientas de navegador. La auditoría raíz informó 12 avisos moderados en el árbol de empaquetado de desarrollo y ninguno alto o crítico. La revisión no cubre por sí sola los binarios de Chromium o Electron.

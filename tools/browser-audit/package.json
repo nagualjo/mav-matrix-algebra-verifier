@@ -5,9 +5,11 @@
   "scripts": {
     "browser:install": "node run.cjs install chromium",
     "test": "node run.cjs test",
-    "desktop:smoke": "node electron-smoke.cjs"
+    "desktop:smoke": "node electron-smoke.cjs",
+    "capture:m7": "node capture-m7.cjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1"
   }
 }

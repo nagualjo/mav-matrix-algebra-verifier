@@ -1,0 +1,30 @@
+{
+  "verification": "cold launch on project-owned offline emulator",
+  "android": "16",
+  "api": "36",
+  "webview": "Current WebView package (name, version): (com.android.webview, 133.0.6943.137)",
+  "airplaneMode": "1",
+  "wifi": "0",
+  "ipRoutes": "",
+  "launchState": "COLD",
+  "apkSha256": "8A1D86C63164EDE8F6826235B39A8A9F1C04D659FC6C570E6A4C5A4C2E01041C",
+  "runtime": {
+    "origin": "https://localhost",
+    "resources": [
+      "/lab.css",
+      "/js/fraction.js",
+      "/js/matrix.js",
+      "/js/lab.js",
+      "/favicon.ico"
+    ],
+    "initial": "5",
+    "inverse": true,
+    "fraction": "9 sobre 2",
+    "singular": true,
+    "invalid": true,
+    "longValue": "50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011 sobre 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+    "hints": true,
+    "scrollable": true,
+    "restored": "5"
+  }
+}

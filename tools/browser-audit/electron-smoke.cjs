@@ -60,7 +60,8 @@ async function main() {
 
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator("#result")).toHaveText("9007199254740994");
+    await expect(page.locator("#determinant-value")).toHaveText("5");
+    await expect(page.locator("#matrix-kind")).toHaveText("Invertible");
     const fraction = await page.evaluate(() => globalThis.MAV.Fraction.parse("-6/8").toString());
     assert.equal(fraction, "-3/4");
     const matrixCheck = await page.evaluate(() => {
@@ -82,6 +83,32 @@ async function main() {
     assert.deepEqual(matrixCheck, {
       determinant: "5", laplace: "5", inverseCell: "-2/5", singularCode: "SINGULAR_MATRIX",
     });
+    const firstField = page.getByLabel("Fila 1, columna 1", { exact: true });
+    await firstField.fill("1/2");
+    await page.getByRole("button", { name: "Calcular resultados" }).click();
+    await expect(page.locator("#determinant-value").getByRole("math")).toHaveAttribute("aria-label", "9 sobre 2");
+    const numerator = "9".repeat(100);
+    const denominator = "1" + "0".repeat(99) + "3";
+    await firstField.fill(numerator + "/" + denominator);
+    await page.getByRole("button", { name: "Calcular resultados" }).click();
+    const expectedLong = (BigInt(numerator) + 4n * BigInt(denominator)).toString() + " sobre " + denominator;
+    await expect(page.locator("#determinant-value").getByRole("math")).toHaveAttribute("aria-label", expectedLong);
+    for (const hint of ["#editor-scroll-hint", "#determinant-scroll-hint", "#adjugate-scroll-hint", "#inverse-scroll-hint"]) {
+      await expect(page.locator(hint)).toBeVisible();
+    }
+    const determinantRegion = page.getByRole("region", { name: "Valor del determinante" });
+    await determinantRegion.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => determinantRegion.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    await firstField.fill("1/0");
+    await page.getByRole("button", { name: "Calcular resultados" }).click();
+    await expect(firstField).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#error-1-1")).toBeVisible();
+    await page.getByRole("button", { name: "Singular", exact: true }).click();
+    await expect(page.locator("#determinant-value")).toHaveText("0");
+    await expect(page.locator("#singular-message")).toBeVisible();
+    await page.getByRole("button", { name: "No simétrica" }).click();
+    await expect(page.locator("#determinant-value")).toHaveText("5");
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     assert.equal(await page.evaluate(() => window.open("https://example.invalid") === null), true);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
@@ -102,7 +129,9 @@ async function main() {
         executable: path.basename(executable),
         sha256: crypto.createHash("sha256").update(fs.readFileSync(executable)).digest("hex"),
         chromium: browser.version(),
-        result: await page.locator("#result").textContent(),
+        determinant: await page.locator("#determinant-value").textContent(),
+        laboratory: "fractional editing, validation, singularity and restoration",
+        longValues: "exact display and keyboard scrolling verified",
         matrix: matrixCheck,
         rendererOffline: true,
         startupNetwork: "DNS disabled and external requests blocked by the application",
@@ -113,7 +142,7 @@ async function main() {
       };
       fs.writeFileSync(path.resolve(process.env.MAV_EVIDENCE_PATH), `${JSON.stringify(evidence, null, 2)}\n`);
     }
-    console.log("Portable EXE passed the offline reload, exact result and isolation checks.");
+    console.log("Portable EXE passed the offline laboratory, exact result and isolation checks.");
   } finally {
     if (browser) {
       try {

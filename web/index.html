@@ -4,22 +4,193 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
-  <title>MAV · Ensayo local</title>
-  <link rel="stylesheet" href="trial.css">
+  <meta name="theme-color" content="#09090b">
+  <title>MAV · Laboratorio de matrices</title>
+  <link rel="stylesheet" href="lab.css">
   <script src="js/fraction.js" defer></script>
   <script src="js/matrix.js" defer></script>
-  <script src="trial.js" defer></script>
+  <script src="js/lab.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="label">MAV · Ensayo local</p>
-    <h1>Comprobación de BigInt</h1>
-    <p>9007199254740993 + 1</p>
-    <div class="result" aria-live="polite" aria-atomic="true">
-      <output id="result">Comprobando…</output>
-      <p id="status">Esperando JavaScript.</p>
+  <a class="skip-link" href="#main">Saltar al laboratorio</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M10 7H7v22h3M26 7h3v22h-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 11h3v3h-3zM20 11h3v3h-3zM13 17h3v3h-3zM20 17h3v3h-3zM13 23h3v3h-3zM20 23h3v3h-3z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">MAV</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-description">Matrix Algebra Verifier</span>
+      </div>
+      <div class="exact-badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 9-8 9-8-9 8-9Z"/><path d="M4 12h16M12 3l-3 9 3 9 3-9-3-9Z"/></svg><span>Cálculo exacto</span></div>
     </div>
-    <noscript>JavaScript está desactivado. No se puede comprobar BigInt.</noscript>
+  </header>
+
+  <main id="main" class="page-shell" tabindex="-1">
+    <div class="page-intro">
+      <p class="eyebrow"><span aria-hidden="true"></span>Álgebra lineal</p>
+      <h1>Laboratorio de matrices</h1>
+      <p class="intro-description">Edita una matriz racional 3×3 y consulta sus resultados exactos.</p>
+    </div>
+
+    <p id="runtime-notice" class="runtime-notice" role="alert">Para usar el laboratorio se necesita JavaScript con soporte para BigInt.</p>
+
+    <div class="workspace">
+      <section class="card editor-card" aria-labelledby="editor-title">
+        <div class="card-heading">
+          <span class="section-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+          <div>
+            <h2 id="editor-title">Matriz de entrada</h2>
+            <p>Define los coeficientes de A.</p>
+          </div>
+        </div>
+
+        <form id="matrix-form" novalidate>
+          <fieldset class="editor-fieldset">
+            <legend>Coeficientes de A</legend>
+            <div class="editor-brackets">
+              <div class="editor-grid">
+              <div class="cell-field">
+                <label class="sr-only" for="cell-1-1">Fila 1, columna 1</label>
+                <input id="cell-1-1" name="cell-1-1" value="1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-1-1">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-1-1" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-1-2">Fila 1, columna 2</label>
+                <input id="cell-1-2" name="cell-1-2" value="2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-1-2">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-1-2" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-1-3">Fila 1, columna 3</label>
+                <input id="cell-1-3" name="cell-1-3" value="0" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-1-3">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-1-3" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-2-1">Fila 2, columna 1</label>
+                <input id="cell-2-1" name="cell-2-1" value="0" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-2-1">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-2-1" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-2-2">Fila 2, columna 2</label>
+                <input id="cell-2-2" name="cell-2-2" value="1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-2-2">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-2-2" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-2-3">Fila 2, columna 3</label>
+                <input id="cell-2-3" name="cell-2-3" value="1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-2-3">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-2-3" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-3-1">Fila 3, columna 1</label>
+                <input id="cell-3-1" name="cell-3-1" value="2" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-3-1">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-3-1" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-3-2">Fila 3, columna 2</label>
+                <input id="cell-3-2" name="cell-3-2" value="0" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-3-2">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-3-2" hidden></span>
+              </div>
+              <div class="cell-field">
+                <label class="sr-only" for="cell-3-3">Fila 3, columna 3</label>
+                <input id="cell-3-3" name="cell-3-3" value="1" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256" aria-describedby="error-3-3">
+                <span class="field-scroll-mark" aria-hidden="true" hidden>↔</span>
+                <span class="field-error" id="error-3-3" hidden></span>
+              </div>
+              </div>
+            </div>
+            <p class="field-hint">Usa enteros o fracciones como <span class="inline-number">-3/4</span>.</p>
+            <p id="editor-scroll-hint" class="scroll-hint" hidden><span aria-hidden="true">↔</span> Los campos largos se desplazan al editarlos.</p>
+          </fieldset>
+
+          <div class="examples">
+            <p class="control-label">Cargar ejemplo</p>
+            <div class="example-buttons">
+              <button type="button" class="example-button" id="example-regular">No simétrica</button>
+              <button type="button" class="example-button" id="example-singular">Singular</button>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <div class="secondary-actions">
+              <button type="button" class="text-button" id="clear-matrix">
+                <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>Limpiar
+              </button>
+              <button type="button" class="text-button" id="restore-matrix">
+                <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restaurar
+              </button>
+            </div>
+            <button type="submit" class="primary-button" id="calculate">Calcular resultados
+              <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card results-card" aria-labelledby="results-title">
+        <div class="card-heading results-heading">
+          <span class="section-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-5 4 3 5-8"/><circle cx="19" cy="5" r="1.5"/></svg></span>
+          <div class="heading-copy">
+            <h2 id="results-title" tabindex="-1">Resultados</h2>
+            <p>Valores exactos de A.</p>
+          </div>
+          <span id="result-state" class="state-badge">Calculada</span>
+        </div>
+
+        <div id="results-content" hidden>
+          <div class="determinant-panel">
+            <div class="determinant-label">
+              <p class="panel-label">Determinante</p>
+              <p class="math-label">det(A)</p>
+            </div>
+            <div class="overflow-view determinant-view">
+              <div id="determinant-value" class="determinant-value overflow-scroll" role="region" aria-label="Valor del determinante"><span id="determinant-number" class="number-content"></span></div>
+              <p id="determinant-scroll-hint" class="scroll-hint" hidden><span aria-hidden="true">↔</span> Desplaza horizontalmente con el dedo o las flechas.</p>
+            </div>
+            <span id="matrix-kind" class="kind-badge"></span>
+          </div>
+          <div class="matrix-results">
+            <section class="matrix-panel" aria-labelledby="adjugate-title">
+              <h3 id="adjugate-title">Adjunta</h3>
+              <p class="math-label">Adj(A)</p>
+              <div id="adjugate-matrix"></div>
+            </section>
+            <section class="matrix-panel" aria-labelledby="inverse-title">
+              <h3 id="inverse-title">Inversa</h3>
+              <p class="math-label">A⁻¹</p>
+              <div id="inverse-matrix"></div>
+              <div id="singular-message" class="singular-message" hidden>
+                <strong>No existe inversa</strong>
+                <p>La matriz es singular porque det(A) = 0. Su adjunta sigue definida.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="results-empty" class="results-empty">
+          <span class="empty-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+          <h3 id="empty-title">Preparando resultados</h3>
+          <p id="empty-description">Los resultados aparecerán al calcular la matriz.</p>
+        </div>
+      </section>
+    </div>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <footer class="page-footer">
+      <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+      <span>Los cálculos se realizan en tu dispositivo.</span>
+    </footer>
   </main>
+  <noscript><p class="noscript">Activa JavaScript para utilizar el laboratorio.</p></noscript>
 </body>
 </html>

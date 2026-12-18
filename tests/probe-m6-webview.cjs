@@ -21,7 +21,7 @@ const expression = `(() => {
     laplace: [0, 1, 2].map(row => matrix.determinantLaplace(input, row).toString()),
     inverseCell: matrix.inverse(input)[0][1].toString(),
     singularCode,
-    trialResult: document.getElementById("result").textContent
+    displayedDeterminant: document.getElementById("determinant-value").textContent
   };
 })()`;
 
@@ -53,7 +53,7 @@ socket.addEventListener("message", (event) => {
     assert.deepEqual(value.laplace, ["5", "5", "5"]);
     assert.equal(value.inverseCell, "-2/5");
     assert.equal(value.singularCode, "SINGULAR_MATRIX");
-    assert.equal(value.trialResult, "9007199254740994");
+    assert.equal(value.displayedDeterminant, "5");
     value.resources = value.resources.map(resource => new URL(resource).pathname);
     console.log(JSON.stringify(value, null, 2));
   } catch (error) {

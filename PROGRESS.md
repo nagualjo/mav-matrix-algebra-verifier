@@ -2,9 +2,9 @@
 
 ## Estado actual
 
-M0 a M5 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M6 está **IMPLEMENTADO y VERIFICADO por Builder**, pendiente de auditoría del Architect según [la orden del motor JavaScript](docs/work-orders/M6-javascript-matrix.md).
+M0 a M7 están aceptados por el Architect. M8 está preparado y espera el cambio de modelo solicitado por el operador. Véase [la orden del laboratorio visual](docs/work-orders/M7-visual-laboratory.md).
 
-Los motores exactos Python y JavaScript están implementados. Los paquetes de prueba Android y Windows se verificaron localmente. La interfaz visual y las entregas posteriores quedan sujetas a sus órdenes específicas.
+Los motores exactos y el primer laboratorio visual están implementados. Los paquetes de prueba Android y Windows se verificaron localmente. Las entregas posteriores quedan sujetas a sus órdenes específicas.
 
 ## Evidencia de M0
 
@@ -120,6 +120,56 @@ Los motores exactos Python y JavaScript están implementados. Los paquetes de pr
 - Gradle avisó de funciones obsoletas para Gradle 10. Las dependencias de desarrollo conservaron avisos de paquetes obsoletos durante la instalación aislada.
 - Se conservaron los cambios concurrentes de instrucciones y las órdenes futuras. No se ejecutó M7 ni se realizaron commits, pushes, publicaciones o cambios de historial.
 
+## M7 · Editor y laboratorio visual
+
+**IMPLEMENTADO y VERIFICADO por Builder · PENDIENTE DE AUDITORÍA del Architect.**
+
+### Entrega
+
+- Se sustituyó el ensayo por un laboratorio en español con editor 3×3, ejemplos no simétrico y singular, limpieza y restauración del último ejemplo.
+- `web/js/lab.js` utiliza `Fraction.parse` y el motor M6. Al editar se ocultan los resultados anteriores hasta calcular de nuevo. Los errores aparecen junto al campo y el foco vuelve al primer campo inválido.
+- El determinante, la adjunta y la inversa se presentan con delimitadores y fracciones apiladas. Una matriz singular conserva la adjunta y explica la ausencia de inversa.
+- `web/lab.css` adapta las tarjetas al ancho disponible. Los controles tienen etiquetas, foco visible y estados de error. Se respeta la preferencia de movimiento reducido. Los recursos son locales y funcionan mediante `file://`.
+- Se actualizaron las pruebas de recursos, los sondeos WebView y la prueba del EXE. Se añadieron pruebas Playwright del laboratorio y capturas reproducibles.
+
+### Pruebas y accesibilidad
+
+- `npm.cmd run test:m1`, `test:m2`, `test:m5` y `test:m6` superaron 2, 2, 4 y 9 pruebas. La cobertura anterior del ensayo se adaptó al laboratorio. `python -m pytest -q` superó 59 casos y `python -m mypy --strict src` terminó sin errores.
+- `npm.cmd --prefix tools/browser-audit test` superó 24 pruebas Chromium de escritorio y móvil. Incluyen edición racional, singularidad, errores, restauración, teclado, foco, anchura de 320 px, texto al 200 %, movimiento reducido y apertura local sin red.
+- `@axe-core/playwright` y `axe-core` 4.14.1 se instalaron como herramientas de desarrollo locales bajo MPL-2.0. Se verificó la reinstalación con `npm.cmd ci` desde el bloqueo. Las seis comprobaciones axe de resultados, singularidad y error no detectaron infracciones en las etiquetas WCAG A y AA configuradas.
+- Se inspeccionaron visualmente las capturas de [escritorio](docs/evidence/M7-desktop.png), [móvil](docs/evidence/M7-mobile.png), [singularidad](docs/evidence/M7-singular.png) y [error](docs/evidence/M7-error.png). Se comprobó el foco y la secuencia Tab/Enter mediante Playwright. Chromium de capturas fue 161.0.8219.4.
+- El contraste calculado para pares sólidos seleccionados fue 17,76:1 en texto principal, 7,87:1 en texto secundario de tarjeta, 8,97:1 en errores, 6,78:1 en el extremo oscuro del botón principal y 10,12:1 en el aviso singular. La revisión visual y axe complementan estas mediciones.
+
+### Paquetes reales
+
+- `npm.cmd run desktop:build -- '--config.directories.output=out/m7-windows'` generó el EXE portátil. `desktop:smoke` abrió el paquete real, comprobó los ejemplos y el motor, recargó sin conexión y verificó el aislamiento y el bloqueo de solicitudes y navegación externas. [Evidencia Windows](docs/evidence/M7-windows-offline.json). SHA-256 `394DCC0E1EAC56A23A48B74A83DE28B6C8209E1A7220D13B10D11B40EC0EC913`.
+- En `out/m7-android/` se reinstalaron dependencias bloqueadas, se sincronizaron los recursos y `assembleDebug` terminó correctamente. `aapt` confirmó la ausencia de `INTERNET`, `apksigner` validó la firma de depuración y todos los recursos web coincidieron con el APK.
+- El AVD propio `MAV_M7_API36` arrancó en frío con Android 16/API 36, WebView 133.0.6943.137, modo avión activo, Wi-Fi desactivado y sin rutas IP. El WebView verificó edición fraccionaria, singularidad, error y restauración. [Evidencia Android](docs/evidence/M7-android-offline.json). SHA-256 `2A5BF3408578CD3140A6C8DFC64BCBCFCC93EB419E3769AC0A4FD5B47DE25D56`. Se cerraron el AVD y el servidor ADB de prueba.
+
+### Límites y estado Git
+
+- Las comprobaciones visuales se hicieron sobre capturas Chromium y la navegación mediante teclado automatizado. Quedan pendientes lectores de pantalla, dispositivos físicos y otros motores de navegador. axe no acredita por sí solo conformidad completa con WCAG.
+- Windows se probó con aislamiento de red por proceso y navegador. El EXE no está firmado y la APK usa firma de depuración. No se realizó una prueba en un Windows físicamente desconectado.
+- Node.js 26.14.0 y npm 11.21.3 se usaron localmente. `npm audit` informó cero avisos en las herramientas de navegador y 12 moderados en herramientas de empaquetado de desarrollo, sin avisos altos o críticos. Gradle avisó de funciones obsoletas para Gradle 10.
+- Git permanece en `main`. No se realizaron commits, pushes, publicaciones ni cambios de historial. M8 sigue pendiente de su orden específica.
+
+## M7 · Corrección de auditoría para valores extensos
+
+**ACEPTADO por el Architect tras la auditoría independiente.**
+
+- Se repitieron 59 pruebas pytest, mypy estricto, 17 pruebas Node y 28 pruebas Chromium. Todas terminaron correctamente.
+- Se inspeccionaron las capturas de escritorio y móvil, incluido el caso de 100 cifras. Se verificaron el desplazamiento mediante teclado y toque emulado, las indicaciones visibles y la conservación del valor exacto.
+- Se repitió la prueba del EXE corregido y se contrastaron las huellas de EXE y APK con sus evidencias. La prueba Android se realizó en un emulador en modo avión. Quedan pendientes lectores de pantalla y dispositivos físicos.
+
+- El determinante conserva cada numerador y denominador en una sola línea. Cuando el valor no cabe, ocupa una fila completa y se desplaza horizontalmente. La adjunta y la inversa también muestran un aviso de desplazamiento solo cuando desbordan.
+- Las regiones desbordadas reciben foco mediante Tab y admiten las flechas. En móvil admiten deslizamiento. Los campos de entrada largos muestran una marca y un aviso asociado. No se recortan ni transforman los valores matemáticos.
+- La regresión usa 100 nueves, una barra y el denominador formado por 1, 99 ceros y 3. Comprueba el resultado exacto, los extremos alcanzables, las indicaciones, el teclado, el toque y la actualización al cambiar el ancho.
+- `npm.cmd --prefix tools/browser-audit test` superó 28 pruebas, incluidas las comprobaciones axe del estado largo. Pasaron también 59 casos pytest, mypy estricto y 17 pruebas Node.
+- Se inspeccionaron las capturas de [escritorio](docs/evidence/M7-long-desktop.png) y [móvil a 320 px](docs/evidence/M7-long-mobile.png). Se regeneraron las capturas habituales del laboratorio.
+- El EXE recompilado pasó la edición exacta, las indicaciones y el desplazamiento por teclado sin conexión. [Evidencia Windows corregida](docs/evidence/M7-correction-windows-offline.json). SHA-256 `32AC16789D6DAA353664A65999EAB19C37A3F8336EA61CE88F5CC11271B6CE7B`.
+- El APK recompilado arrancó en frío en Android 16/API 36, en modo avión y sin rutas IP. El WebView confirmó la fracción exacta y las regiones desplazables. `aapt` no mostró permiso `INTERNET`, la firma de depuración fue válida y los recursos coincidieron byte a byte. [Evidencia Android corregida](docs/evidence/M7-correction-android-offline.json). SHA-256 `8A1D86C63164EDE8F6826235B39A8A9F1C04D659FC6C570E6A4C5A4C2E01041C`.
+- La prueba táctil se realizó con Chromium móvil emulado. La prueba Android utilizó un AVD propio. El EXE sigue sin firma y Windows se aisló por proceso. No se ejecutó M8 ni se hicieron commits o pushes.
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -128,4 +178,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. M6 está aceptado y M7 queda autorizado mediante su orden. El Architect gestiona la publicación de cada hito auditado. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. M7 está aceptado. Builder espera la orden M8 después del cambio de modelo solicitado por el operador. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

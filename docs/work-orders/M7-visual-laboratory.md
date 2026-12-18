@@ -1,6 +1,6 @@
 # M7 · Editor y laboratorio visual
 
-Estado — autorizada por el Architect tras aceptar M6. Esta orden autoriza únicamente M7.
+Estado — aceptada por el Architect tras auditar la corrección de valores extensos de M7.
 
 ## Objetivo
 

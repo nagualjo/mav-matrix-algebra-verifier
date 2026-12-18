@@ -6,7 +6,36 @@ We are designing MAV as an offline-first learning laboratory for 3×3 rational m
 
 ## Project status
 
-The exact Python and JavaScript matrix engines are implemented. Android and Windows packaging trials have been verified locally. The visual learning laboratory and distributable releases remain future work.
+The exact Python and JavaScript matrix engines and the first visual laboratory are implemented. Android and Windows packaging trials have been verified locally. Guided learning features and distributable releases remain future work.
+
+## Using the laboratory
+
+Open [web/index.html](web/index.html) directly in a modern browser with BigInt support. The page works from `file://` with its local files kept together.
+
+1. Edit the nine coefficients using integers or fractions such as `-3/4`.
+2. Select **Calcular resultados** to view the determinant, adjugate and inverse. Editing marks the previous results as out of date.
+3. Load **No simétrica** or **Singular** for an example. **Limpiar** clears the fields and **Restaurar** reloads the last example.
+
+A singular matrix retains its adjugate and displays an explanation of why the inverse does not exist. Invalid entries are identified beside their fields. Long values and matrices scroll horizontally without splitting digits. Visible hints appear when content overflows, and keyboard users can focus the scroll regions and use the arrow keys.
+
+![MAV laboratory on desktop](docs/evidence/M7-desktop.png)
+
+[Mobile view](docs/evidence/M7-mobile.png), [singular state](docs/evidence/M7-singular.png) and [validation error](docs/evidence/M7-error.png) use the built-in examples. The long-value case is shown on [desktop](docs/evidence/M7-long-desktop.png) and at [320 px](docs/evidence/M7-long-mobile.png).
+
+### Browser and accessibility checks
+
+From the project root in PowerShell
+
+```powershell
+npm.cmd --prefix tools/browser-audit ci
+npm.cmd --prefix tools/browser-audit run browser:install
+npm.cmd --prefix tools/browser-audit test
+npm.cmd --prefix tools/browser-audit run capture:m7
+```
+
+Playwright checks desktop and mobile Chromium, keyboard navigation, narrow layouts, 200% text, reduced motion and local offline opening. axe runs against the calculated, singular and invalid states. The tool is a development dependency under MPL-2.0. These checks do not replace testing with screen readers or physical devices. The browser audit reported no npm advisories. The packaging development tree reported 12 moderate advisories and no high or critical advisories. See [the dependency audit](docs/DEPENDENCY-AUDIT.md).
+
+[Android evidence](docs/evidence/M7-correction-android-offline.json) records a cold launch on an offline Android 16 emulator. [Windows evidence](docs/evidence/M7-correction-windows-offline.json) records the unsigned portable EXE with external access blocked for the application. The APK uses a debug signature. See [PROGRESS.md](PROGRESS.md) for the verification scope.
 
 ## Planned delivery
 
@@ -161,7 +190,7 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 npm.cmd run test:m1
 npm.cmd run android:sync
 Push-Location android
-.\gradlew.bat --no-daemon assembleDebug --console=plain -Pandroid.builder.sdkDownload=false
+.\gradlew.bat --no-daemon assembleDebug --console=plain '-Pandroid.builder.sdkDownload=false'
 Pop-Location
 Get-FileHash android/app/build/outputs/apk/debug/app-debug.apk -Algorithm SHA256
 ```
@@ -207,7 +236,7 @@ if ($installed -match 'package:') { throw 'MAV is already installed. Use a fresh
 & $adb -s $device shell am start -W -n io.github.nagualjo.mav/.MainActivity
 ```
 
-Expect airplane mode `1`, Wi-Fi `0` and the displayed value `9007199254740994`. Do not overwrite an existing installation for a first-launch test. [M1 evidence](docs/evidence/M1-webview.json) and the [offline screenshot](docs/evidence/M1-android-offline.png) record the verified run.
+Expect airplane mode `1`, Wi-Fi `0` and the laboratory with determinant `5` for its initial example. Do not overwrite an existing installation for a first-launch test. [M1 evidence](docs/evidence/M1-webview.json) and the [offline screenshot](docs/evidence/M1-android-offline.png) record the verified run.
 
 
 Reference exam PDFs are kept locally and excluded from Git. Published exercises will be original. MAV is an independent learning project and is not affiliated with UNED.

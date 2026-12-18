@@ -1,0 +1,12 @@
+{
+  "name": "mav-browser-audit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "browser:install": "node run.cjs install chromium",
+    "test": "node run.cjs test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

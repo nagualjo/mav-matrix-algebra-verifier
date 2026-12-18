@@ -1,0 +1,71 @@
+# Estado y continuidad de MAV
+
+## Estado actual
+
+M0 y M1 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M2 queda autorizado mediante [la orden de empaquetado Windows](docs/work-orders/M2-windows-packaging.md).
+
+El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
+
+## Evidencia de M0
+
+- `git rev-parse --show-toplevel` confirmó la raíz `C:/1WEBPRIMEBRASIL/01-PROJECTS/mav-matrix-algebra-verifier`.
+- `git status --short --branch --untracked-files=all` mostró `main` sin commits y ocho archivos sin seguimiento. `git rev-parse --verify --quiet HEAD` no encontró un commit. `git remote` no mostró remotos.
+- Se revisaron `AGENTS.md`, `PROGRESS.md`, `README.md`, `ARCHITECTURE.md`, `docs/ADR-001.md` y `docs/work-orders/M0-continuity.md`. La arquitectura, el ADR y la orden coinciden en la distribución prevista y el cálculo exacto. Las entregas se describen como futuras.
+- Se comprobaron 10 enlaces locales de los seis Markdown antes de actualizar el progreso y 9 después. Todos sus destinos existían en disco. No se comprobaron anclas ni enlaces externos.
+- `git check-ignore -v` confirmó la exclusión de los dos PDF de `references/exams` mediante su `.gitignore` local. También confirmó `.env`, `config/.env.local`, ejemplos `.jks`, `.keystore`, `.p12`, `.pfx`, `.pem` y `.key`, además de rutas de ejemplo en `.venv` y `node_modules`. No se crearon archivos sensibles. `.env.example` queda permitido por diseño.
+- `git ls-files` no mostró archivos rastreados para las rutas sensibles consultadas. La comparación SHA-256 antes y después confirmó que los otros nueve archivos examinados, incluidos los dos PDF, permanecieron intactos.
+
+## Auditoría del Architect
+
+- Se confirmó la raíz Git, la rama `main`, la ausencia de commits y remotos, y los archivos iniciales sin seguimiento.
+- Se comprobaron los nueve enlaces locales de la documentación inicial. Todos tenían destino en disco. Las anclas y los enlaces externos no se auditaron.
+- `git check-ignore -v` confirmó las exclusiones de ambos PDF y de ejemplos de entorno, firma y dependencias. Las huellas SHA-256 de ambos PDF coinciden con las registradas antes de M0.
+- La documentación distingue las entregas previstas del trabajo realizado. No hay pruebas funcionales que ejecutar en M0.
+- La ausencia de un commit base limita la comparación histórica de archivos. La orden M0 prohíbe crear commits, por lo que esta observación no bloquea la aceptación.
+
+## Evidencia de M1
+
+### Implementación y herramientas
+
+- Se añadieron `package.json`, `package-lock.json`, `capacitor.config.json`, `web/`, `tests/`, `android/` y `docs/evidence/`. Se actualizaron `.gitignore`, `README.md` y este registro.
+- Capacitor 9.2.0 en `core`, `cli` y `android`. Node.js 26.14.0, npm 11.21.3, JDK 23.0.1, Gradle 9.8.2 y Android Gradle Plugin 9.4.1.
+- SDK local en `.m1-tools/sdk` con Command-line Tools 24.0.0, plataforma 37.0 revisión 2, Build Tools 36.0.0 y 37.0.0, Platform Tools 37.0.3 y emulador 37.3.10. La compilación usó Build Tools 36.0.0.
+- El operador aceptó expresamente la [licencia del SDK Android](https://developer.android.com/studio/terms) para M1. Se registró `android-sdk-license` para los paquetes necesarios. No se instalaron paquetes con licencia de vista previa. Las instalaciones, cachés, AVD y clave de depuración se mantuvieron bajo `.m1-tools/`.
+- La configuración usa `webDir: web`, identidad provisional `io.github.nagualjo.mav` y ninguna URL remota. El manifiesto no solicita `INTERNET`. El wrapper de Gradle conserva su JAR y verifica la distribución binaria mediante SHA-256.
+
+### Verificaciones
+
+- `npm.cmd ci --ignore-scripts --no-audit --no-fund` reinstaló 93 paquetes en una copia aislada del manifiesto y el bloqueo. `npm.cmd ls --depth=0` confirmó las tres versiones de Capacitor.
+- `npm.cmd run test:m1` superó 3 pruebas. Cubren el resultado exacto, la ausencia de BigInt y las referencias locales.
+- `npm.cmd run android:sync` terminó correctamente. `android/gradlew.bat --no-daemon assembleDebug --console=plain -Pandroid.builder.sdkDownload=false` terminó con `BUILD SUCCESSFUL`.
+- El primer intento falló porque faltaba Build Tools 36.0.0. Tras instalar esa versión bajo la licencia aceptada, la compilación terminó correctamente. Gradle advirtió sobre funciones obsoletas para Gradle 10.
+- `aapt dump permissions` confirmó que la APK no solicita `INTERNET`. La comparación SHA-256 de `index.html`, `trial.js` y `trial.css` dentro de la APK coincidió con `web/`. `apksigner verify --verbose` validó la firma de depuración.
+- APK local `android/app/build/outputs/apk/debug/app-debug.apk`. SHA-256 `21CC2743D22A4026A39DC9FB06347F809C9B478463BA49E3AD61204E94608B5F`.
+- En el AVD propio `MAV_M1_API36`, imagen AOSP x86_64 revisión 2, Android 16/API 36, WebView 133.0.6943.137, se activó modo avión y se deshabilitaron Wi-Fi y datos antes de instalar. `airplane_mode_on=1`, `wifi_on=0` e `ip route` no mostró rutas. `adb install` y `adb shell am start -W` devolvieron éxito y `LaunchState: COLD`.
+- La [captura del primer arranque](docs/evidence/M1-android-offline.png) muestra `9007199254740994`. UI Automator no expuso el texto en su jerarquía. En una segunda sesión sin red, `tests/probe-webview.cjs` confirmó el texto del DOM y que los recursos observados pertenecían a `https://localhost`. Véase [evidencia del WebView](docs/evidence/M1-webview.json).
+- `git check-ignore -v` confirmó las exclusiones del SDK local, la clave de depuración, la APK, salidas Gradle, `local.properties`, ejemplos de firma y entorno y los dos PDF privados. El JAR del wrapper no está excluido.
+
+### Estado y límites
+
+- Git sigue en `main`, sin commits ni remotos. Los archivos permanecen sin seguimiento. No se crearon ramas, commits, pushes, merges ni publicaciones.
+- Durante M1 se detectaron cambios concurrentes en `AGENTS.md` y en las referencias de publicación de `README.md`. Se conservaron las instrucciones y el enlace existentes. La orden M2 apareció en el árbol y no se ejecutó.
+- El ensayo se verificó en un emulador AOSP. No se probó un dispositivo físico ni una versión de Android distinta. El emulador y el servidor ADB de prueba se cerraron al terminar.
+- Al entregar M1, el Builder dejó su auditoría al Architect. M2 aún no se había ejecutado.
+
+## Auditoría de M1 y navegador
+
+- El Architect repitió `npm.cmd run test:m1` y obtuvo 3 pruebas correctas. La huella de la APK coincide con la registrada en M1.
+- `aapt dump permissions` confirmó que la APK no solicita `INTERNET`. `apksigner verify` validó su firma de depuración.
+- Se inspeccionaron la captura de arranque sin red y el registro del WebView. La prueba corresponde a un emulador Android 16. Queda pendiente un dispositivo físico.
+- Se instaló Playwright en `tools/browser-audit/` y Chromium en `.browser-tools/`. `npm.cmd test` en ese directorio superó 6 pruebas de escritorio y móvil emulado, incluida la apertura local sin conexión.
+- La herramienta interactiva del navegador de la sesión no pudo iniciarse por un error del entorno. Las pruebas de Chromium se ejecutaron localmente con Playwright.
+
+## Continuidad y límites de M0
+
+El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
+
+En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni publicaciones. El repositorio no tiene un commit base para comparar los archivos sin seguimiento.
+
+## Próxima acción
+
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden del Builder es M2. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

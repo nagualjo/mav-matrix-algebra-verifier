@@ -1,0 +1,43 @@
+# Local environments and dependencies
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build outputs
+/dist/
+/out/
+/release/
+build/
+*.apk
+*.aab
+*.exe
+android/.gradle/
+android/local.properties
+
+# Local settings and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Private reference exams
+references/exams/*.pdf
+
+# Local M1 toolchain and caches
+/.m1-tools/
+
+# Local browser binaries and test reports
+/.browser-tools/
+test-results/
+playwright-report/

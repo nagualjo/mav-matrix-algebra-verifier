@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #09090b;
+  color: #f5f3ff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  padding: 2rem;
+}
+
+.label {
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.result {
+  border: 1px solid #6d5cae;
+  border-radius: 1rem;
+  background: #191722;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+output {
+  font: 700 clamp(1.25rem, 5vw, 2rem) ui-monospace, monospace;
+}

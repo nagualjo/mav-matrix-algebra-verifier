@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>MAV · Ensayo Android</title>
+  <link rel="stylesheet" href="trial.css">
+  <script src="trial.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="label">MAV · Ensayo Android</p>
+    <h1>Comprobación de BigInt</h1>
+    <p>9007199254740993 + 1</p>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <output id="result">Comprobando…</output>
+      <p id="status">Esperando JavaScript.</p>
+    </div>
+    <noscript>JavaScript está desactivado. No se puede comprobar BigInt.</noscript>
+  </main>
+</body>
+</html>

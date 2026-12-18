@@ -1,0 +1,19 @@
+{
+  "verification": "second offline session",
+  "android": "16",
+  "api": "36",
+  "webview": "Current WebView package (name, version): (com.android.webview, 133.0.6943.137)",
+  "airplaneMode": "1",
+  "wifi": "0",
+  "apkSha256": "21CC2743D22A4026A39DC9FB06347F809C9B478463BA49E3AD61204E94608B5F",
+  "runtime": {
+    "result": "9007199254740994",
+    "status": "Resultado calculado localmente con BigInt.",
+    "origin": "https://localhost",
+    "resources": [
+      "https://localhost/trial.css",
+      "https://localhost/trial.js",
+      "https://localhost/favicon.ico"
+    ]
+  }
+}

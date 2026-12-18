@@ -30,6 +30,7 @@ android/local.properties
 *.pfx
 *.pem
 *.key
+*.dpapi
 
 # Private reference exams
 references/exams/*.pdf

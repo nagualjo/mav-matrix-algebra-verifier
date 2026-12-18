@@ -1,0 +1,12 @@
+{
+  "apk": "MAV-1.0.0.apk",
+  "sha256": "81febfe528954c9e41fe15f19c987390a1fcc3a34e828888b0491ab15aacea77",
+  "androidApi": "36",
+  "systemImage": "android-36/default/x86_64",
+  "airplaneMode": "1",
+  "wifi": "0",
+  "routes": "",
+  "install": "Performing Streamed Install\r\nSuccess",
+  "launch": "Starting: Intent { cmp=io.github.nagualjo.mav/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: io.github.nagualjo.mav/.MainActivity\r\nTotalTime: 1415\r\nWaitTime: 1426\r\nComplete",
+  "screenshot": "M16-android-offline.png"
+}

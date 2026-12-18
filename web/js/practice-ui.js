@@ -128,6 +128,92 @@
     store.add([{ id: questionId, category: question.type, level: question.level, source: "practice", correct: result.correct, time: Date.now() }]);
   });
 
+  function drawSimulation() {
+    const q = simulation.questions[simulation.index];
+    id("simulation-progress").textContent = "Pregunta " + (simulation.index + 1) + " de 8 · " +
+      simulation.answers.filter(value => value !== null).length + " respondidas";
+    drawQuestion(id("simulation-question"), q);
+    drawOptions(id("simulation-options"), q, "simulation-answer", simulation.answers[simulation.index], value => {
+      simulation.answers[simulation.index] = value; drawMap();
+      id("simulation-progress").textContent = "Pregunta " + (simulation.index + 1) + " de 8 · " + simulation.answers.filter(x => x !== null).length + " respondidas";
+    });
+    id("simulation-prev").disabled = simulation.index === 0;
+    id("simulation-next").disabled = simulation.index === 7;
+    drawMap();
+  }
+  function drawMap() {
+    const map = id("simulation-map");
+    map.replaceChildren();
+    simulation.questions.forEach((_, index) => {
+      const answered = simulation.answers[index] !== null;
+      const button = v.element("button", "map-button", String(index + 1));
+      button.type = "button";
+      button.setAttribute("aria-label", "Pregunta " + (index + 1) + (answered ? ", respondida" : ", en blanco"));
+      if (index === simulation.index) button.setAttribute("aria-current", "step");
+      button.dataset.answered = String(answered);
+      button.addEventListener("click", () => { simulation.index = index; hideConfirm(); drawSimulation(); id("simulation-progress").focus(); });
+      map.append(button);
+    });
+  }
+  function hideConfirm() { id("simulation-confirm").hidden = true; id("simulation-cancel-confirm").hidden = true; }
+  function resetSimulation() {
+    simulation = null;
+    id("simulation-active").hidden = true; id("simulation-setup").hidden = false;
+    hideConfirm();
+  }
+  id("simulation-start").addEventListener("click", () => {
+    let questions;
+    try { questions = p.session(id("simulation-seed").value, id("simulation-level").value); }
+    catch (e) { error(id("simulation-error"), e.message); return; }
+    error(id("simulation-error"), "");
+    simulation = { questions, answers: Array(8).fill(null), index: 0, id: uniqueId() };
+    id("simulation-setup").hidden = true; id("simulation-result").hidden = true;
+    id("simulation-result").replaceChildren(); id("simulation-active").hidden = false;
+    hideConfirm(); drawSimulation(); id("simulation-progress").focus();
+  });
+  for (const [name, delta] of [["simulation-prev", -1], ["simulation-next", 1]]) {
+    id(name).addEventListener("click", () => { if (simulation) {
+      simulation.index = Math.max(0, Math.min(7, simulation.index + delta));
+      hideConfirm(); drawSimulation(); id("simulation-progress").focus();
+    } });
+  }
+  id("simulation-skip").addEventListener("click", () => { if (simulation) { simulation.answers[simulation.index] = null; drawSimulation(); } });
+  id("simulation-finish").addEventListener("click", () => { hideConfirm(); id("simulation-confirm").hidden = false; id("simulation-confirm-yes").focus(); });
+  id("simulation-confirm-no").addEventListener("click", () => { hideConfirm(); id("simulation-finish").focus(); });
+  id("simulation-cancel").addEventListener("click", () => { hideConfirm(); id("simulation-cancel-confirm").hidden = false; id("simulation-cancel-yes").focus(); });
+  id("simulation-cancel-no").addEventListener("click", () => { hideConfirm(); id("simulation-cancel").focus(); });
+  id("simulation-cancel-yes").addEventListener("click", () => { resetSimulation(); id("simulation-start").focus(); });
+
+  function cents(value) {
+    const sign = value < 0 ? "−" : "";
+    const n = BigInt(value < 0 ? -value : value);
+    return sign + String(n / 100n) + "," + String(n % 100n).padStart(2, "0");
+  }
+  id("simulation-confirm-yes").addEventListener("click", () => {
+    if (!simulation) return;
+    const results = simulation.questions.map((q, i) => simulation.answers[i] === null ? null : p.evaluate(q, simulation.answers[i]));
+    const correct = results.filter(r => r && r.correct).length;
+    const wrong = results.filter(r => r && !r.correct).length;
+    const omitted = 8 - correct - wrong;
+    const time = Date.now();
+    store.add(simulation.questions.map((q, i) => ({ id: simulation.id + ":" + i, category: q.type, level: q.level,
+      source: "exam", correct: results[i] === null ? null : results[i].correct, time })));
+    const host = id("simulation-result");
+    host.replaceChildren(v.element("h2", "", "Resultado del simulacro"),
+      v.element("p", "score-value", cents(s.score(correct, wrong, omitted)) + " puntos"),
+      v.element("p", "", correct + " aciertos · " + wrong + " fallos · " + omitted + " omisiones"));
+    simulation.questions.forEach((q, i) => {
+      const detail = v.element("details", "review-item");
+      detail.append(v.element("summary", "", "Pregunta " + (i + 1) + " · " + (results[i] === null ? "Omitida" : results[i].correct ? "Correcta" : "Incorrecta")));
+      const content = v.element("div", "review-content");
+      drawQuestion(content, q);
+      content.append(v.element("p", "", "Tu respuesta: " + (simulation.answers[i] === null ? "En blanco" : optionLabel(q, simulation.answers[i]))));
+      showExplanation(content, q, results[i] || { omitted: true, correct: false, diagnostics: [] });
+      detail.append(content); host.append(detail);
+    });
+    resetSimulation(); host.hidden = false; host.tabIndex = -1; host.focus();
+  });
+
   const views = [...document.querySelectorAll("[data-view]")];
   const links = [...document.querySelectorAll(".app-nav a")];
   function navigate(event) {

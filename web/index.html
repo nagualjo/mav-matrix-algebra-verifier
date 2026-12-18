@@ -40,6 +40,7 @@
     <nav class="app-nav" aria-label="Secciones de MAV">
       <a href="#laboratorio" aria-current="page">Laboratorio</a>
       <a href="#practica">Práctica</a>
+      <a href="#simulacro">Simulacro</a>
     </nav>
     <div id="laboratorio" data-view>
     <div class="page-intro">
@@ -268,6 +269,38 @@
           <div id="practice-feedback" class="feedback-panel" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
+    </section>
+    <section id="simulacro" data-view class="app-view" aria-labelledby="simulation-title" hidden>
+      <div class="page-intro"><p class="eyebrow"><span aria-hidden="true"></span>Evaluación</p>
+        <h1 id="simulation-title" tabindex="-1">Simulacro temático</h1>
+        <p class="intro-description">Ocho preguntas de matrices con puntuación basada en la guía UNED.</p></div>
+      <div class="card learning-card"><div class="learning-body">
+        <p class="learning-hint">Cada acierto suma 1,25 puntos, cada fallo resta 0,30 y cada omisión vale 0. La prueba completa de la UNED incluye otros temas.</p>
+        <div id="simulation-setup" class="practice-settings">
+          <label>Nivel <select id="simulation-level"><option value="initial">Inicial</option><option value="intermediate">Intermedio</option><option value="advanced">Avanzado</option></select></label>
+          <label>Semilla <input id="simulation-seed" type="text" inputmode="numeric" maxlength="10" aria-describedby="simulation-error"></label>
+          <button type="button" id="simulation-start" class="primary-button">Iniciar simulacro</button>
+        </div>
+        <p id="simulation-error" class="field-error" role="alert" hidden></p>
+        <div id="simulation-active" hidden>
+          <p id="simulation-progress" class="guide-progress" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="simulation-question" class="question-content"></div>
+          <fieldset id="simulation-options" class="answer-options"><legend>Selecciona una respuesta</legend></fieldset>
+          <div class="guide-navigation"><button type="button" id="simulation-skip" class="text-button">Dejar en blanco</button>
+            <div><button type="button" id="simulation-prev" class="example-button">Anterior</button>
+              <button type="button" id="simulation-next" class="example-button">Siguiente</button></div></div>
+          <div id="simulation-map" class="question-map" role="group" aria-label="Ir a una pregunta"></div>
+          <button type="button" id="simulation-finish" class="primary-button">Entregar simulacro</button>
+          <div id="simulation-confirm" class="confirm-panel" hidden><p>¿Entregar las ocho respuestas? Las preguntas en blanco valdrán cero.</p>
+            <button type="button" id="simulation-confirm-yes" class="example-button">Confirmar entrega</button>
+            <button type="button" id="simulation-confirm-no" class="text-button">Seguir revisando</button></div>
+          <button type="button" id="simulation-cancel" class="text-button">Cancelar simulacro</button>
+          <div id="simulation-cancel-confirm" class="confirm-panel" hidden><p>¿Cancelar y descartar las respuestas de este simulacro?</p>
+            <button type="button" id="simulation-cancel-yes" class="example-button">Sí, cancelar</button>
+            <button type="button" id="simulation-cancel-no" class="text-button">Continuar</button></div>
+        </div>
+        <div id="simulation-result" class="feedback-panel" hidden></div>
+      </div></div>
     </section>
     <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     <footer class="page-footer">

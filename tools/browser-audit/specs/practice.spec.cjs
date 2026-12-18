@@ -26,3 +26,29 @@ test("modo examen oculta pasos hasta verificar una fracción exacta", async ({ p
   await expect(page.locator("#practice-feedback li")).toHaveCount(4);
   await expect(page.locator("#practice-verify")).toBeDisabled();
 });
+
+test("simulacro revisable, puntuación exacta y registro único", async ({ page }) => {
+  await page.goto(home + "/#simulacro");
+  await page.locator("#simulation-seed").fill("7103");
+  await page.locator("#simulation-start").click();
+  const questions = practice.session("7103", "initial");
+  for (let i = 0; i < 8; i++) {
+    await expect(page.locator("#simulation-result")).toBeHidden();
+    if (i < 7) {
+      const q = questions[i];
+      const value = i < 5 ? q.answer : q.options.find(option => option !== q.answer);
+      await page.locator('#simulation-options input[value="' + value + '"]').check();
+    }
+    if (i < 7) await page.locator("#simulation-next").click();
+  }
+  await page.getByRole("button", { name: "Pregunta 1, respondida" }).click();
+  await expect(page.locator("#simulation-progress")).toContainText("Pregunta 1 de 8");
+  await page.locator("#simulation-finish").click();
+  await expect(page.locator("#simulation-result")).toBeHidden();
+  await page.locator("#simulation-confirm-yes").click();
+  await expect(page.locator("#simulation-result")).toContainText("5,65 puntos");
+  await expect(page.locator("#simulation-result")).toContainText("5 aciertos · 2 fallos · 1 omisiones");
+  await expect(page.locator("#simulation-result details")).toHaveCount(8);
+  await page.locator("#simulation-result summary").first().click();
+  await expect(page.locator("#simulation-result details").first()).toContainText("Respuesta correcta");
+});

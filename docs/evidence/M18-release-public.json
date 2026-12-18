@@ -1,0 +1,41 @@
+{
+  "tag": "v1.0.0",
+  "commit": "1c78da24f7a3d352158cbdb830bbfe1a83b27b27",
+  "url": "https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/tag/v1.0.0",
+  "publishedAt": "2026-12-18T19:44:56Z",
+  "assets": [
+    {
+      "name": "MAV-1.0.0-x64.exe",
+      "size": 110521085,
+      "digest": "sha256:2b8918afad1577848160c3d49280095a9589cc80608b6e7bc6555d03f2e84932",
+      "state": "uploaded"
+    },
+    {
+      "name": "MAV-1.0.0.apk",
+      "size": 965631,
+      "digest": "sha256:81febfe528954c9e41fe15f19c987390a1fcc3a34e828888b0491ab15aacea77",
+      "state": "uploaded"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 166,
+      "digest": "sha256:f7ab9ae86f43b800866c57ab6c51da6f441f300a9203b32889008fe1ba359997",
+      "state": "uploaded"
+    }
+  ],
+  "actions": [
+    {
+      "id": 50374142768,
+      "url": "https://github.com/nagualjo/mav-matrix-algebra-verifier/actions/runs/50374142768",
+      "conclusion": "success",
+      "commit": "1c78da24f7a3d352158cbdb830bbfe1a83b27b27"
+    },
+    {
+      "id": 50374253883,
+      "url": "https://github.com/nagualjo/mav-matrix-algebra-verifier/actions/runs/50374253883",
+      "conclusion": "success",
+      "commit": "1c78da24f7a3d352158cbdb830bbfe1a83b27b27"
+    }
+  ],
+  "packageHashesMatchLocal": true
+}

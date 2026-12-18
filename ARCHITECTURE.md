@@ -41,5 +41,6 @@ The service worker uses a scope-specific cache and an asset-derived version. Upd
 | M15 | Portable Windows release and offline smoke test |
 | M16 | Signed Android release and offline cold-launch test |
 | M17 | Documentation, automated verification and deployment preparation |
+| M18 | Authorized public deployment, release and online/offline verification |
 
 Public Pages deployment and binary releases require the operator’s specific authorization. See [the release guide](docs/RELEASE.md).

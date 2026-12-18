@@ -2,6 +2,8 @@
 
 **Exact matrix algebra, made visible.**
 
+[![Verify MAV](https://github.com/nagualjo/mav-matrix-algebra-verifier/actions/workflows/verify.yml/badge.svg)](https://github.com/nagualjo/mav-matrix-algebra-verifier/actions/workflows/verify.yml) · [Release 1.0.0](https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/tag/v1.0.0)
+
 MAV is an offline-first learning laboratory for rational 3×3 matrices. We built it for UNED +25 advanced mathematics preparation and to demonstrate a verifiable, cross-platform engineering workflow.
 
 ![MAV laboratory](docs/evidence/MAV-laboratory-desktop.png)
@@ -22,9 +24,9 @@ MAV is an offline-first learning laboratory for rational 3×3 matrices. We built
 
 | Target | How to use it | Offline behavior |
 | --- | --- | --- |
-| Windows x64 | Run the portable EXE produced by `npm run desktop:build` | Works on first launch without a separate runtime |
-| Android 8.0+ | Install the signed APK produced by `tools/build-android-release.ps1` | Bundles all application resources |
-| Web | Open [the web entry point](web/index.html) or visit the [GitHub Pages demo](https://nagualjo.github.io/mav-matrix-algebra-verifier/) when deployed | Direct local opening works immediately. The hosted PWA needs one complete online visit before offline use |
+| Windows x64 | [Download the portable EXE](https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/download/v1.0.0/MAV-1.0.0-x64.exe) | Works on first launch without a separate runtime |
+| Android 8.0+ | [Download the signed APK](https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/download/v1.0.0/MAV-1.0.0.apk) | Bundles all application resources |
+| Web | Open [the web entry point](web/index.html) or visit the [GitHub Pages demo](https://nagualjo.github.io/mav-matrix-algebra-verifier/) | Direct local opening works immediately. The hosted PWA needs one complete online visit before offline use |
 
 The interface is in Spanish. Browser installation is available on supported secure origins. Progress stays in the local browser or application profile and does not sync across devices. No account or external service is required.
 
@@ -62,6 +64,8 @@ npm.cmd --prefix tools/browser-audit test
 After changing web assets, run `python tools/build_pwa.py` and commit the regenerated service worker. The version is derived from the bundled resources. We generate platform icons with `python tools/generate_icons.py`.
 
 For packaging, signing and verification instructions, see [the release guide](docs/RELEASE.md). The Windows build is unsigned unless an Authenticode certificate is configured. Windows may display a warning.
+
+The [release page](https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/tag/v1.0.0) includes SHA-256 checksums for both packages.
 
 ## Project notes
 

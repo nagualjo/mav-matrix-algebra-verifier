@@ -16,12 +16,13 @@ El operador delegó el diseño, la construcción y la auditoría en el asistente
 | M15 | EXE portátil Windows probado con acceso externo bloqueado |
 | M16 | APK firmada, verificación de recursos y arranque en frío sin red |
 | M17 | Documentación, evidencias, verificación automatizada y preparación de publicación |
+| M18 | Web y paquetes publicados, huellas y funcionamiento público verificados |
 
 Las comprobaciones finales superaron 59 casos pytest, mypy estricto, 28 pruebas Node y 42 pruebas de navegador. La auditoría visual y de accesibilidad cubrió escritorio y móvil emulado. Los detalles y límites constan en el [informe de calidad](docs/QUALITY-REPORT.md).
 
 Los paquetes se verificaron en Windows y en un emulador Android 16. El EXE carece de firma Authenticode. La clave privada Android se conserva localmente y requiere una copia de seguridad privada.
 
-La publicación de Pages y de la release se registra tras comprobar sus destinos públicos.
+M18 publicó y verificó [GitHub Pages](https://nagualjo.github.io/mav-matrix-algebra-verifier/) y la [release 1.0.0](https://github.com/nagualjo/mav-matrix-algebra-verifier/releases/tag/v1.0.0). La web respondió con HTTP 200, resultó instalable en Chromium y funcionó sin conexión. Las huellas públicas de los paquetes coinciden con las locales. GitHub Actions completó la verificación y el despliegue.
 
 ## Evidencia de M0
 

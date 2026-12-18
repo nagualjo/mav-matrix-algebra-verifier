@@ -61,6 +61,8 @@ async function main() {
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#result")).toHaveText("9007199254740994");
+    const fraction = await page.evaluate(() => globalThis.MAV.Fraction.parse("-6/8").toString());
+    assert.equal(fraction, "-3/4");
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     assert.equal(await page.evaluate(() => window.open("https://example.invalid") === null), true);
     assert.equal(await page.evaluate(() => navigator.onLine), false);

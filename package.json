@@ -16,7 +16,8 @@
     "test:m1": "node --test tests/android-trial.test.cjs",
     "desktop:dev": "electron .",
     "desktop:build": "electron-builder --win portable --x64 --publish never",
-    "test:m2": "node --test tests/desktop-security.test.cjs"
+    "test:m2": "node --test tests/desktop-security.test.cjs",
+    "test:m5": "node --test tests/fraction.test.cjs"
   },
   "devDependencies": {
     "@capacitor/android": "9.2.0",

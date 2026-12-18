@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-M0 a M4 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M5 queda autorizado mediante [la orden de fracciones JavaScript](docs/work-orders/M5-javascript-fractions.md).
+M0 a M5 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M6 queda autorizado mediante [la orden del motor JavaScript](docs/work-orders/M6-javascript-matrix.md).
 
 El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
 
@@ -82,6 +82,13 @@ El ensayo mínimo Android está compilado y probado sin conexión. Los motores, 
 - `pytest -q` superó 52 casos, incluidos 150 casos racionales con identidades de adjunta e inversa, índices inválidos y un ejemplo no simétrico con `(A⁻¹)[0][1] = -2/5`.
 - `mypy --strict src` y las 11 pruebas de regresión JavaScript y Chromium terminaron correctamente.
 
+## M5 · Fracciones JavaScript
+
+- `web/js/fraction.js` ofrece fracciones inmutables con `BigInt`, reducción, operaciones exactas, análisis de cadenas y serialización canónica.
+- Pasaron 4 pruebas de fracciones, 52 casos pytest, mypy estricto, las 5 pruebas anteriores de Node y 8 pruebas Chromium de escritorio y móvil.
+- Se recompilaron Android y Windows. El EXE portátil abrió la clase `Fraction` durante la prueba de aislamiento. Android se compiló correctamente y la carga del script se verificó en Chromium.
+- La compilación Android regeneró la configuración local de Capacitor. No se repitió la instalación en un dispositivo físico.
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -90,4 +97,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M5. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M6. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

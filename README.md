@@ -69,6 +69,18 @@ matrix = [[1, 2, 0], [0, 1, 1], [2, 0, 1]]
 assert inverse(matrix)[0][1] == Fraction(-2, 5)
 ```
 
+### JavaScript fractions
+
+We use immutable `BigInt` fractions in the browser and Node. Parse user input as a string. Coefficients supplied as JavaScript `Number` values are rejected.
+
+```javascript
+const { Fraction } = require("./web/js/fraction.js");
+const result = Fraction.parse("-3/4").add(Fraction.parse("2/3"));
+console.log(result.toString()); // -1/12
+```
+
+In the browser, the class is available as `MAV.Fraction`. The `test:m5` npm script verifies reduction, arithmetic and invalid input handling.
+
 ### Windows trial
 
 Install Node.js 24 or newer, then run the commands below from the project root in PowerShell. The build creates a portable, unsigned EXE under `dist/windows/`.

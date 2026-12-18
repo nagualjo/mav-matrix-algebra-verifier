@@ -214,6 +214,43 @@
     resetSimulation(); host.hidden = false; host.tabIndex = -1; host.focus();
   });
 
+  function renderStats() {
+    const records = store.list();
+    const summary = s.summarize(records);
+    id("storage-notice").textContent = store.persistent
+      ? "Los datos se guardan únicamente en este dispositivo. Se conservan los últimos 1.000 registros."
+      : "El almacenamiento no está disponible o contiene datos incompatibles. La actividad actual solo se conserva en memoria.";
+    const host = id("stats-content");
+    host.replaceChildren();
+    id("stats-clear").disabled = records.length === 0 && store.persistent;
+    if (!records.length) { host.append(v.element("p", "empty-note", "Aún no hay resultados. Completa una práctica o un simulacro.")); return; }
+    const tiles = v.element("div", "stats-tiles");
+    for (const [label, value] of [["Respondidas", summary.answered], ["Aciertos", summary.correct], ["Omitidas", summary.omitted], ["Precisión", summary.percent === null ? "Sin datos" : summary.percent + " %"]]) {
+      const tile = v.element("div", "stat-tile");
+      tile.append(v.element("p", "", label), v.element("strong", "", String(value))); tiles.append(tile);
+    }
+    host.append(tiles, v.element("h2", "stats-heading", "Aciertos por tipo"),
+      v.element("p", "learning-hint", "La precisión divide los aciertos entre las respuestas dadas. Las omisiones se muestran por separado."));
+    for (const [key, item] of Object.entries(summary.categories)) {
+      const line = v.element("p", "stat-line", labels[key] + " · " + item.correct + " de " + item.answered + " respuestas · " + item.omitted + " omisiones");
+      host.append(line);
+    }
+    host.append(v.element("h2", "stats-heading", "Evolución por día"));
+    for (const day of summary.days) {
+      const line = v.element("div", "trend-line");
+      line.append(v.element("span", "", day.day + " · " + (day.percent === null ? "Sin respuestas" : day.percent + " %")));
+      if (day.percent !== null) {
+        const bar = v.element("progress"); bar.max = 100; bar.value = day.percent;
+        bar.setAttribute("aria-label", "Precisión del " + day.day); line.append(bar);
+      }
+      host.append(line);
+    }
+  }
+  id("stats-clear").addEventListener("click", () => { id("stats-confirm").hidden = false; id("stats-clear-yes").focus(); });
+  id("stats-clear-no").addEventListener("click", () => { id("stats-confirm").hidden = true; id("stats-clear").focus(); });
+  id("stats-clear-yes").addEventListener("click", () => { store.clear(); id("stats-confirm").hidden = true; renderStats(); id("stats-content").tabIndex = -1; id("stats-content").focus(); });
+  window.addEventListener("storage", event => { if (event.key === s.KEY || event.key === null) { store = s.createStore(() => window.localStorage); renderStats(); } });
+
   const views = [...document.querySelectorAll("[data-view]")];
   const links = [...document.querySelectorAll(".app-nav a")];
   function navigate(event) {
@@ -222,12 +259,13 @@
     const name = requested || "laboratorio";
     views.forEach(view => { view.hidden = view.id !== name; });
     links.forEach(link => { if (link.getAttribute("href") === "#" + name) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current"); });
+    if (name === "progreso") renderStats();
     if (event && requested) {
       const heading = id(name).querySelector("h1");
       heading.tabIndex = -1; heading.focus({ preventScroll: true });
     }
   }
   window.addEventListener("hashchange", navigate);
-  id("practice-seed").value = seed();
-  renderPractice(); navigate();
+  id("practice-seed").value = seed(); id("simulation-seed").value = seed();
+  renderPractice(); renderStats(); navigate();
 }());

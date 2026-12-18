@@ -25,6 +25,13 @@ test("modo examen oculta pasos hasta verificar una fracción exacta", async ({ p
   await expect(page.locator("#practice-feedback")).toContainText("Respuesta correcta");
   await expect(page.locator("#practice-feedback li")).toHaveCount(4);
   await expect(page.locator("#practice-verify")).toBeDisabled();
+  await page.getByRole("link", { name: "Progreso" }).click();
+  await expect(page.locator("#stats-content")).toContainText("100 %");
+  await page.reload();
+  await expect(page.locator("#stats-content")).toContainText("100 %");
+  await page.locator("#stats-clear").click();
+  await page.locator("#stats-clear-yes").click();
+  await expect(page.locator("#stats-content")).toContainText("Aún no hay resultados");
 });
 
 test("simulacro revisable, puntuación exacta y registro único", async ({ page }) => {
@@ -51,4 +58,17 @@ test("simulacro revisable, puntuación exacta y registro único", async ({ page 
   await expect(page.locator("#simulation-result details")).toHaveCount(8);
   await page.locator("#simulation-result summary").first().click();
   await expect(page.locator("#simulation-result details").first()).toContainText("Respuesta correcta");
+  await page.getByRole("link", { name: "Progreso" }).click();
+  await expect(page.locator("#stats-content")).toContainText("71 %");
+});
+
+test("las vistas son accesibles y funcionan si el almacenamiento está bloqueado", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
+  await page.goto(home + "/#practica");
+  for (const link of ["Práctica", "Simulacro", "Progreso"]) {
+    await page.getByRole("link", { name: link, exact: true }).click();
+    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(result.violations).toEqual([]);
+  }
+  await expect(page.locator("#storage-notice")).toContainText("solo se conserva en memoria");
 });

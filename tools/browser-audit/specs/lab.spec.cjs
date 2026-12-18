@@ -73,7 +73,7 @@ test("navegación completa con teclado y foco visible", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Saltar al laboratorio" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  for (const name of ["Laboratorio", "Práctica", "Simulacro"]) {
+  for (const name of ["Laboratorio", "Práctica", "Simulacro", "Progreso"]) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name, exact: true })).toBeFocused();
   }

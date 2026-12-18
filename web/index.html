@@ -41,6 +41,7 @@
       <a href="#laboratorio" aria-current="page">Laboratorio</a>
       <a href="#practica">Práctica</a>
       <a href="#simulacro">Simulacro</a>
+      <a href="#progreso">Progreso</a>
     </nav>
     <div id="laboratorio" data-view>
     <div class="page-intro">
@@ -300,6 +301,19 @@
             <button type="button" id="simulation-cancel-no" class="text-button">Continuar</button></div>
         </div>
         <div id="simulation-result" class="feedback-panel" hidden></div>
+      </div></div>
+    </section>
+    <section id="progreso" data-view class="app-view" aria-labelledby="stats-title" hidden>
+      <div class="page-intro"><p class="eyebrow"><span aria-hidden="true"></span>Actividad local</p>
+        <h1 id="stats-title" tabindex="-1">Tu progreso</h1>
+        <p class="intro-description">Consulta los resultados guardados en este dispositivo.</p></div>
+      <div class="card learning-card"><div class="learning-body">
+        <p id="storage-notice" class="learning-hint" role="status"></p>
+        <div id="stats-content"></div>
+        <button type="button" id="stats-clear" class="text-button">Borrar datos de práctica</button>
+        <div id="stats-confirm" class="confirm-panel" hidden><p>Esta acción eliminará el historial local de MAV.</p>
+          <button type="button" id="stats-clear-yes" class="example-button">Confirmar borrado</button>
+          <button type="button" id="stats-clear-no" class="text-button">Cancelar</button></div>
       </div></div>
     </section>
     <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>

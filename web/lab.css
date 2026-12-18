@@ -574,3 +574,61 @@ button:disabled { cursor: not-allowed; }
   .guide-step { grid-template-columns: minmax(0, 1fr); }
   .detail-heading { align-items: flex-start; }
 }
+/* Practice, exams and local progress */
+.app-nav {
+  display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; margin-bottom: 28px;
+  width: fit-content; max-width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #14141a;
+}
+.app-nav a { color: var(--muted); text-decoration: none; padding: 8px 13px; border-radius: 8px; font-size: .9rem; font-weight: 650; }
+.app-nav a[aria-current="page"] { color: #e6dbff; background: #35264e; }
+.app-nav a:hover { color: #f4edff; }
+.practice-settings, .question-map, .stats-tiles { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.practice-settings { margin-bottom: 20px; }
+.practice-settings label, #practice-entry label { display: grid; gap: 5px; color: var(--muted); font-size: .86rem; font-weight: 650; }
+.practice-settings input, #practice-value {
+  width: 160px; max-width: 100%; padding: 9px 11px; color: #f3f1f8; background: #20202a;
+  border: 1px solid #454553; border-radius: 8px; font: inherit;
+}
+#practice-entry { margin: 14px 0; }
+#practice-value { width: min(100%, 250px); }
+.question-content { padding: 16px; margin: 14px 0; border: 1px solid #453a60; border-radius: 13px; background: #1d192a; }
+.question-prompt { margin: 5px 0 10px; font-size: 1.12rem; }
+.question-content .matrix-brackets { max-width: 100%; }
+.question-content .learning-scroll { margin: 0; }
+.answer-options { border: 0; padding: 0; margin: 12px 0; min-width: 0; }
+.answer-options legend { color: var(--muted); font-size: .86rem; margin-bottom: 8px; }
+.answer-option {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 7px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); cursor: pointer;
+}
+.answer-option:has(input:checked) { border-color: var(--accent); background: #302444; }
+.answer-option input { accent-color: var(--accent-strong); }
+.option-letter { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: #322746; color: #ddd0ff; font-weight: 700; }
+.feedback-panel, .confirm-panel { margin-top: 16px; padding: 15px; border: 1px solid #55427e; border-radius: 12px; background: #211b30; }
+.feedback-panel p, .confirm-panel p { margin: 7px 0; }
+.explanation-list { padding-left: 22px; color: #ded8eb; }
+.explanation-list li { margin: 5px 0; }
+.question-map { margin: 15px 0; }
+.map-button { min-width: 36px; min-height: 36px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); background: var(--surface-raised); }
+.map-button[data-answered="true"] { color: var(--success); border-color: #32634f; }
+.map-button[aria-current="step"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.score-value { color: #e2d6ff; font-size: 1.7rem; font-weight: 750; }
+.review-item { border-top: 1px solid var(--border); padding: 10px 0; }
+.review-item summary { cursor: pointer; color: #e4d9ff; font-weight: 650; }
+.review-content { padding: 10px 0; }
+.stats-tiles { align-items: stretch; margin: 14px 0; }
+.stat-tile { flex: 1 1 120px; padding: 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-raised); }
+.stat-tile p, .stat-line, .trend-line { color: var(--muted); font-size: .88rem; }
+.stat-tile strong { font-size: 1.4rem; color: #e2d6ff; }
+.stats-heading { font-size: 1.1rem; margin: 19px 0 5px; }
+.stat-line, .trend-line { padding: 6px 0; }
+.trend-line { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(80px, 2fr); align-items: center; gap: 10px; }
+progress { width: 100%; accent-color: var(--accent-strong); }
+#simulation-progress:focus, #simulation-result:focus, #stats-content:focus, .app-view h1:focus { outline: none; }
+@media (max-width: 540px) {
+  .app-nav { margin-bottom: 20px; }
+  .app-nav a { padding: 7px 9px; font-size: .82rem; }
+  .practice-settings { align-items: stretch; }
+  .practice-settings label { flex: 1 1 120px; }
+  .practice-settings input { width: 100%; }
+}

@@ -13,6 +13,9 @@
   <script src="js/view.js" defer></script>
   <script src="js/lab.js" defer></script>
   <script src="js/explorer.js" defer></script>
+  <script src="js/practice.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/practice-ui.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al laboratorio</a>
@@ -34,6 +37,10 @@
   </header>
 
   <main id="main" class="page-shell" tabindex="-1">
+    <nav class="app-nav" aria-label="Secciones de MAV">
+      <a href="#laboratorio" aria-current="page">Laboratorio</a>
+      <a href="#practica">Práctica</a>
+    </nav>
     <div id="laboratorio" data-view>
     <div class="page-intro">
       <p class="eyebrow"><span aria-hidden="true"></span>Álgebra lineal</p>
@@ -231,6 +238,37 @@
       </div>
     </section>
     </div>
+    <section id="practica" data-view class="app-view" aria-labelledby="practice-title" hidden>
+      <div class="page-intro"><p class="eyebrow"><span aria-hidden="true"></span>Entrenamiento</p>
+        <h1 id="practice-title" tabindex="-1">Práctica de matrices</h1>
+        <p class="intro-description">Genera ejercicios reproducibles y comprueba cada respuesta.</p></div>
+      <div class="card learning-card">
+        <div class="learning-body">
+          <div class="practice-settings">
+            <label>Nivel <select id="practice-level"><option value="initial">Inicial</option><option value="intermediate">Intermedio</option><option value="advanced">Avanzado</option></select></label>
+            <label id="practice-type-label">Tipo <select id="practice-type"><option value="mixed">Variado</option><option value="determinant">Determinante</option><option value="sign">Signo y singularidad</option><option value="inverse">Celda de la inversa</option><option value="parameter">Parámetro</option></select></label>
+            <label>Semilla <input id="practice-seed" type="text" inputmode="numeric" maxlength="10" aria-describedby="practice-seed-error"></label>
+            <button type="button" id="practice-replay" class="example-button">Reproducir</button>
+            <button type="button" id="practice-random" class="example-button">Otro aleatorio</button>
+          </div>
+          <p id="practice-seed-error" class="field-error" role="alert" hidden></p>
+          <div class="guide-controls"><div class="segmented" role="group" aria-label="Modo de práctica">
+            <button type="button" id="mode-practice" aria-pressed="true">Tipo test</button>
+            <button type="button" id="mode-exam" aria-pressed="false">Modo Examen</button>
+          </div></div>
+          <p id="mode-description" class="learning-hint"></p>
+          <div id="practice-question" class="question-content"></div>
+          <form id="practice-answer-form" novalidate>
+            <fieldset id="practice-options" class="answer-options"><legend>Selecciona una respuesta</legend></fieldset>
+            <div id="practice-entry" hidden><label for="practice-value">Valor exacto de la celda</label>
+              <input id="practice-value" type="text" maxlength="256" autocomplete="off" placeholder="Por ejemplo, -3/4" aria-describedby="practice-answer-error"></div>
+            <p id="practice-answer-error" class="field-error" role="alert" hidden></p>
+            <button type="submit" id="practice-verify" class="primary-button">Verificar respuesta</button>
+          </form>
+          <div id="practice-feedback" class="feedback-panel" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
     <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     <footer class="page-footer">
       <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>

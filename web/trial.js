@@ -6,7 +6,7 @@
 
   if (typeof BigInt !== "function") {
     result.textContent = "BigInt no disponible";
-    status.textContent = "Este WebView no admite aritmética BigInt.";
+    status.textContent = "Este entorno no admite aritmética BigInt.";
     return;
   }
 

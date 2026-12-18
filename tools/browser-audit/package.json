@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "browser:install": "node run.cjs install chromium",
-    "test": "node run.cjs test"
+    "test": "node run.cjs test",
+    "desktop:smoke": "node electron-smoke.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-M0 y M1 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M2 queda autorizado mediante [la orden de empaquetado Windows](docs/work-orders/M2-windows-packaging.md).
+M0, M1 y M2 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M3 queda autorizado mediante [la orden de determinantes Python](docs/work-orders/M3-python-determinants.md).
 
 El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
 
@@ -60,6 +60,15 @@ El ensayo mínimo Android está compilado y probado sin conexión. Los motores, 
 - Se instaló Playwright en `tools/browser-audit/` y Chromium en `.browser-tools/`. `npm.cmd test` en ese directorio superó 6 pruebas de escritorio y móvil emulado, incluida la apertura local sin conexión.
 - La herramienta interactiva del navegador de la sesión no pudo iniciarse por un error del entorno. Las pruebas de Chromium se ejecutaron localmente con Playwright.
 
+## M2 · Windows portátil
+
+- El Architect implementó M2 directamente tras varios bloqueos de coordinación con Builder. La autorización del operador quedó registrada en [la documentación de continuidad](docs/OPERATOR-AUTHORIZATION.md).
+- Electron 45.8.2 y electron-builder 26.18.0 generan `dist/windows/MAV-0.1.0-x64.exe`. El paquete contiene los recursos web y el proceso principal sin dependencias Node externas. El EXE de prueba no está firmado.
+- `npm.cmd ci`, `npm.cmd run desktop:build`, `npm.cmd run android:sync` y `assembleDebug` terminaron correctamente. Pasaron 3 pruebas M1, 2 de seguridad de rutas M2 y 6 pruebas Playwright.
+- `npm.cmd run desktop:smoke` abrió el EXE portátil real con DNS y solicitudes externas bloqueados. Recargó con el navegador sin conexión y verificó el resultado exacto, el aislamiento de Node y el bloqueo de navegación y ventanas externas. [Evidencia](docs/evidence/M2-windows-offline.json).
+- No se desconectó toda la máquina Windows. La prueba de aislamiento se realizó por proceso y en el navegador. Queda pendiente una prueba en un Windows limpio físicamente desconectado para la distribución final.
+- `npm audit` detectó un aviso alto en `tar`. Tras fijar la versión 8.1.9 y repetir las compilaciones, quedaron 12 avisos moderados de herramientas de desarrollo y ninguno alto o crítico. Véase [la auditoría](docs/DEPENDENCY-AUDIT.md).
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -68,4 +77,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden del Builder es M2. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M3. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

@@ -24,4 +24,6 @@ La instalación descarga Chromium y herramientas auxiliares en `.browser-tools/`
 
 Estas pruebas no sustituyen la instalación de la APK en Android ni la apertura del EXE de Windows. El modo sin conexión de la PWA se comprobará cuando exista el Service Worker. Al ampliar la interfaz, actualizamos las pruebas para cubrir sus interacciones y accesibilidad.
 
+Para comprobar el EXE portátil ya compilado, ejecuta `npm.cmd run desktop:smoke` en `tools/browser-audit`. La prueba inicia una ventana oculta, bloquea el tráfico externo de la aplicación, activa el modo sin conexión del navegador y comprueba el resultado, la navegación y el aislamiento. Puedes pasar la ruta del EXE después de `--`.
+
 La configuración y el archivo de bloqueo fijan la versión de Playwright. Consulta la [documentación oficial](https://playwright.dev/docs/intro) para instalar los navegadores compatibles con esa versión.

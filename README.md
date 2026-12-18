@@ -6,7 +6,7 @@ We are designing MAV as an offline-first learning laboratory for 3×3 rational m
 
 ## Project status
 
-The minimal Android packaging trial has been built and tested offline on an Android 16 emulator. M1 is pending Architect audit. The matrix application and distributable releases remain future work.
+We have verified the minimal Android packaging trial on an offline Android 16 emulator and the Windows portable trial with external network access blocked. The matrix application and distributable releases remain future work.
 
 ## Planned delivery
 
@@ -35,8 +35,26 @@ We plan to share a dependency-free web interface and an exact JavaScript matrix 
 - [M1 work order](docs/work-orders/M1-android-packaging.md)
 - [Milestone publishing workflow](docs/GITHUB-WORKFLOW.md)
 - [Browser testing](docs/BROWSER-TESTING.md)
+- [Dependency audit](docs/DEPENDENCY-AUDIT.md)
+- [M2 work order](docs/work-orders/M2-windows-packaging.md)
 
 ## Local development
+
+### Windows trial
+
+Install Node.js 24 or newer, then run the commands below from the project root in PowerShell. The build creates a portable, unsigned EXE under `dist/windows/`.
+
+```powershell
+npm.cmd ci --no-audit --no-fund
+npm.cmd run test:m2
+npm.cmd run desktop:build
+Set-Location tools/browser-audit
+npm.cmd ci
+npm.cmd run browser:install
+npm.cmd run desktop:smoke
+```
+
+The desktop trial bundles local web resources. It blocks external navigation and requests. The smoke test runs the packaged EXE with network access restricted and checks the exact result.
 
 ### Android trial
 

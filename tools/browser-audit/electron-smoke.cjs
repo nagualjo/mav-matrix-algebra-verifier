@@ -1,0 +1,116 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { spawn, spawnSync } = require("node:child_process");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const net = require("node:net");
+const os = require("node:os");
+const path = require("node:path");
+const { chromium, expect } = require("@playwright/test");
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function availablePort() {
+  const server = net.createServer();
+  await new Promise((resolve, reject) => server.once("error", reject).listen(0, "127.0.0.1", resolve));
+  const port = server.address().port;
+  await new Promise(resolve => server.close(resolve));
+  return port;
+}
+
+async function main() {
+  if (process.platform !== "win32") throw new Error("This smoke test requires Windows.");
+  const version = require("../../package.json").version;
+  const executable = path.resolve(process.argv[2] || path.join(__dirname, `../../dist/windows/MAV-${version}-x64.exe`));
+  if (!fs.existsSync(executable)) throw new Error("Build the portable EXE first.");
+
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "mav-smoke-"));
+  const port = await availablePort();
+  const child = spawn(executable, [
+    `--remote-debugging-port=${port}`,
+    "--remote-debugging-address=127.0.0.1",
+    "--host-resolver-rules=MAP * ~NOTFOUND",
+    "--disable-background-networking",
+  ], {
+    env: { ...process.env, MAV_TEST_HIDDEN: "1", APPDATA: temporary, LOCALAPPDATA: temporary },
+    windowsHide: true,
+    stdio: "ignore",
+  });
+
+  let browser;
+  try {
+    for (let attempt = 0; attempt < 120 && !browser; attempt++) {
+      if (child.exitCode !== null) throw new Error(`Portable EXE exited with ${child.exitCode}.`);
+      try {
+        browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 1000 });
+      } catch {
+        await sleep(500);
+      }
+    }
+    if (!browser) throw new Error("The portable EXE did not expose its test connection.");
+
+    const context = browser.contexts()[0];
+    let page;
+    for (let attempt = 0; attempt < 30 && !page; attempt++) {
+      page = context.pages().find(candidate => candidate.url().startsWith("mav://app/"));
+      if (!page) await sleep(500);
+    }
+    if (!page) throw new Error("The packaged application page did not open.");
+
+    await context.setOffline(true);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#result")).toHaveText("9007199254740994");
+    assert.equal(await page.evaluate(() => typeof require), "undefined");
+    assert.equal(await page.evaluate(() => window.open("https://example.invalid") === null), true);
+    assert.equal(await page.evaluate(() => navigator.onLine), false);
+    const externalFetchBlocked = await page.evaluate(async () => {
+      try {
+        await fetch("https://example.invalid/");
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    assert.equal(externalFetchBlocked, true);
+    await page.evaluate(() => { window.location.href = "https://example.invalid/"; });
+    await sleep(250);
+    assert.equal(page.url(), "mav://app/index.html");
+    if (process.env.MAV_EVIDENCE_PATH) {
+      const evidence = {
+        executable: path.basename(executable),
+        sha256: crypto.createHash("sha256").update(fs.readFileSync(executable)).digest("hex"),
+        chromium: browser.version(),
+        result: await page.locator("#result").textContent(),
+        rendererOffline: true,
+        startupNetwork: "DNS disabled and external requests blocked by the application",
+        nodeIntegration: false,
+        externalWindows: "denied",
+        externalNavigation: "denied",
+        externalFetch: "denied",
+      };
+      fs.writeFileSync(path.resolve(process.env.MAV_EVIDENCE_PATH), `${JSON.stringify(evidence, null, 2)}\n`);
+    }
+    console.log("Portable EXE passed the offline reload, exact result and isolation checks.");
+  } finally {
+    if (browser) {
+      try {
+        const cdp = await browser.newBrowserCDPSession();
+        await cdp.send("Browser.close");
+      } catch { /* The application may already have closed. */ }
+    }
+    for (let attempt = 0; attempt < 20 && child.exitCode === null; attempt++) await sleep(250);
+    if (child.exitCode === null && child.pid) {
+      spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" });
+    }
+    const resolved = fs.realpathSync(temporary);
+    if (path.dirname(resolved) === fs.realpathSync(os.tmpdir()) && path.basename(resolved).startsWith("mav-smoke-")) {
+      try { fs.rmSync(resolved, { recursive: true, force: true }); } catch { /* Windows may still hold a file. */ }
+    }
+  }
+}
+
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

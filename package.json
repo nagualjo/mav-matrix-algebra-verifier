@@ -1,19 +1,28 @@
 {
   "name": "mav-matrix-algebra-verifier",
   "version": "0.1.0",
+  "description": "Offline-first matrix algebra learning laboratory with exact rational arithmetic.",
+  "author": "nagualjo",
   "private": true,
+  "main": "desktop/main.cjs",
+  "overrides": {
+    "tar": "8.1.9"
+  },
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "android:sync": "cap sync android",
-    "test:m1": "node --test tests/android-trial.test.cjs"
-  },
-  "dependencies": {
-    "@capacitor/android": "9.2.0",
-    "@capacitor/core": "9.2.0"
+    "test:m1": "node --test tests/android-trial.test.cjs",
+    "desktop:dev": "electron .",
+    "desktop:build": "electron-builder --win portable --x64 --publish never",
+    "test:m2": "node --test tests/desktop-security.test.cjs"
   },
   "devDependencies": {
-    "@capacitor/cli": "9.2.0"
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   }
 }

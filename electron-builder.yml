@@ -1,0 +1,13 @@
+appId: io.github.nagualjo.mav
+productName: MAV
+asar: true
+directories:
+  output: dist/windows
+files:
+  - desktop/**/*
+  - web/**/*
+  - package.json
+win:
+  target:
+    - portable
+  artifactName: MAV-${version}-${arch}.${ext}

@@ -37,7 +37,7 @@ test("Capacitor and the page use bundled local resources", () => {
   assert.equal(config.server, undefined);
   const html = read("web/index.html");
   const resources = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(resources.sort(), ["js/fraction.js", "trial.css", "trial.js"]);
+  assert.deepEqual(resources.sort(), ["js/fraction.js", "js/matrix.js", "trial.css", "trial.js"]);
   for (const resource of resources) {
     assert.ok(fs.existsSync(path.join(root, "web", resource)));
   }

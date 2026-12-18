@@ -2,9 +2,9 @@
 
 ## Estado actual
 
-M0 a M5 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M6 queda autorizado mediante [la orden del motor JavaScript](docs/work-orders/M6-javascript-matrix.md).
+M0 a M5 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M6 está **IMPLEMENTADO y VERIFICADO por Builder**, pendiente de auditoría del Architect según [la orden del motor JavaScript](docs/work-orders/M6-javascript-matrix.md).
 
-El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
+Los motores exactos Python y JavaScript están implementados. Los paquetes de prueba Android y Windows se verificaron localmente. La interfaz visual y las entregas posteriores quedan sujetas a sus órdenes específicas.
 
 ## Evidencia de M0
 
@@ -89,6 +89,37 @@ El ensayo mínimo Android está compilado y probado sin conexión. Los motores, 
 - Se recompilaron Android y Windows. El EXE portátil abrió la clase `Fraction` durante la prueba de aislamiento. Android se compiló correctamente y la carga del script se verificó en Chromium.
 - La compilación Android regeneró la configuración local de Capacitor. No se repitió la instalación en un dispositivo físico.
 
+## M6 · Motor matricial JavaScript
+
+**ACEPTADO por el Architect tras auditoría independiente.**
+
+- Se repitieron 59 casos pytest, mypy estricto, 18 pruebas Node y 12 pruebas Chromium. Todas terminaron correctamente.
+- Un contraste adicional de 300 matrices racionales coincidió entre Python y JavaScript en determinantes, cofactores, adjunta e inversa, incluidos casos singulares y enteros grandes.
+- Se repitió la prueba del EXE portátil y se comprobaron las huellas del EXE y de la APK frente a las evidencias. La prueba Android de Builder utilizó un emulador en modo avión. Las limitaciones de los entornos se detallan a continuación.
+
+### Entrega
+
+- `web/js/matrix.js` expone Sarrus, Laplace por fila, matriz menor, determinante del menor, cofactor, adjunta transpuesta e inversa en Node y en `MAV.matrix`.
+- Los coeficientes admiten `Fraction`, cadenas racionales y `BigInt`. Se rechazan coeficientes `Number`, dimensiones e índices inválidos. La inversión singular lanza `SingularMatrixError` con código `SINGULAR_MATRIX` y conserva la adjunta.
+- La página carga el script clásico local después de `fraction.js`. Se añadieron el comando `test:m6`, las pruebas Node y Playwright, y un oráculo independiente de permutaciones en `tools/generate_matrix_cases.py` con [seis casos comunes](tests/fixtures/matrix-cases.json).
+- Los casos incluyen una matriz no simétrica, cambio de signo, fracciones, singularidad de rango dos, matriz nula y enteros superiores a 2⁵³. Ambos motores contrastan determinantes, los nueve menores y cofactores, adjunta e inversa con el oráculo. Node verifica también identidades y 150 matrices racionales reproducibles.
+- Se actualizaron `README.md`, la prueba de recursos Android y la comprobación del EXE para incluir el motor. Se añadió `tests/probe-m6-webview.cjs` para verificar el paquete Android real.
+
+### Verificación real
+
+- `npm.cmd run test:m1`, `test:m2`, `test:m5` y `test:m6` superaron respectivamente 3, 2, 4 y 9 pruebas. `python -m pytest -q` superó 59 casos. `python -m mypy --strict src` no encontró problemas en 2 archivos.
+- `npm.cmd --prefix tools/browser-audit test` superó 12 pruebas Chromium en escritorio y móvil, con `file://` sin conexión y HTTP local. Los casos comunes coincidieron en el navegador.
+- `npm.cmd run desktop:build -- --config.directories.output=out/m6-windows` generó el EXE portátil sin firma. La prueba `desktop:smoke` abrió el EXE real con DNS y solicitudes externas bloqueados, recargó sin conexión y verificó determinantes, inversa y error singular. También comprobó el aislamiento de Node y el bloqueo de navegación y ventanas. [Evidencia Windows](docs/evidence/M6-windows-offline.json).
+- En `out/m6-android/` se reinstalaron las dependencias desde el bloqueo con `npm.cmd ci --ignore-scripts --no-audit --no-fund`, se ejecutó `npm.cmd run android:sync` y el wrapper terminó con `assembleDebug --no-daemon --console=plain '-Pandroid.builder.sdkDownload=false'`. El primer intento sin agrupar el parámetro de PowerShell falló y se corrigió en el segundo.
+- `aapt dump permissions` no mostró `INTERNET`, `apksigner verify --verbose` validó la firma de depuración y las huellas de `index.html`, `fraction.js` y `matrix.js` coincidieron con los recursos originales.
+- El APK real arrancó en frío en el AVD propio `MAV_M6_API36`, Android 16/API 36, con modo avión activo, Wi-Fi desactivado y sin rutas IP. El WebView confirmó Sarrus y las tres filas de Laplace con resultado 5, una celda de la inversa -2/5 y `SINGULAR_MATRIX`. [Evidencia Android](docs/evidence/M6-android-offline.json). Se cerraron el emulador y el servidor ADB de la prueba.
+
+### Límites y estado Git
+
+- Android se verificó en un emulador AOSP, sin dispositivo físico. Windows se aisló por proceso y navegador, sin desconectar físicamente el equipo. El EXE no está firmado y el APK usa firma de depuración. Los paquetes de prueba quedan en salidas locales excluidas de Git.
+- Gradle avisó de funciones obsoletas para Gradle 10. Las dependencias de desarrollo conservaron avisos de paquetes obsoletos durante la instalación aislada.
+- Se conservaron los cambios concurrentes de instrucciones y las órdenes futuras. No se ejecutó M7 ni se realizaron commits, pushes, publicaciones o cambios de historial.
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -97,4 +128,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M6. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. M6 está aceptado y M7 queda autorizado mediante su orden. El Architect gestiona la publicación de cada hito auditado. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

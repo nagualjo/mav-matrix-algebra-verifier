@@ -63,6 +63,25 @@ async function main() {
     await expect(page.locator("#result")).toHaveText("9007199254740994");
     const fraction = await page.evaluate(() => globalThis.MAV.Fraction.parse("-6/8").toString());
     assert.equal(fraction, "-3/4");
+    const matrixCheck = await page.evaluate(() => {
+      const matrix = globalThis.MAV.matrix;
+      const input = [["1", "2", "0"], ["0", "1", "1"], ["2", "0", "1"]];
+      let singularCode;
+      try {
+        matrix.inverse([["0", "0", "0"], ["0", "0", "0"], ["0", "0", "0"]]);
+      } catch (error) {
+        singularCode = error.code;
+      }
+      return {
+        determinant: matrix.determinantSarrus(input).toString(),
+        laplace: matrix.determinantLaplace(input, 1).toString(),
+        inverseCell: matrix.inverse(input)[0][1].toString(),
+        singularCode,
+      };
+    });
+    assert.deepEqual(matrixCheck, {
+      determinant: "5", laplace: "5", inverseCell: "-2/5", singularCode: "SINGULAR_MATRIX",
+    });
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     assert.equal(await page.evaluate(() => window.open("https://example.invalid") === null), true);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
@@ -84,6 +103,7 @@ async function main() {
         sha256: crypto.createHash("sha256").update(fs.readFileSync(executable)).digest("hex"),
         chromium: browser.version(),
         result: await page.locator("#result").textContent(),
+        matrix: matrixCheck,
         rendererOffline: true,
         startupNetwork: "DNS disabled and external requests blocked by the application",
         nodeIntegration: false,

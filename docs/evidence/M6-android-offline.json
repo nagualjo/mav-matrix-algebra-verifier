@@ -1,0 +1,30 @@
+{
+  "verification": "first launch on project-owned offline emulator",
+  "android": "16",
+  "api": "36",
+  "webview": "Current WebView package (name, version): (com.android.webview, 133.0.6943.137)",
+  "airplaneMode": "1",
+  "wifi": "0",
+  "ipRoutes": "",
+  "launchState": "COLD",
+  "apkSha256": "F40422B2E09D8A27EBD57E0D33EAD7332D66745E4DCF77A28550717A13E5B571",
+  "runtime": {
+    "origin": "https://localhost",
+    "resources": [
+      "/trial.css",
+      "/js/fraction.js",
+      "/js/matrix.js",
+      "/trial.js",
+      "/favicon.ico"
+    ],
+    "determinant": "5",
+    "laplace": [
+      "5",
+      "5",
+      "5"
+    ],
+    "inverseCell": "-2/5",
+    "singularCode": "SINGULAR_MATRIX",
+    "trialResult": "9007199254740994"
+  }
+}

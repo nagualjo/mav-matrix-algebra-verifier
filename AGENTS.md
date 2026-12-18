@@ -26,7 +26,7 @@ El operador conserva la aprobación de cambios arquitectónicos, costes, publica
 
 ## Verificación y continuidad
 
-- Ejecuta las comprobaciones pertinentes de cada orden. Registra comandos, resultados y limitaciones reales.
+- Ejecuta las comprobaciones pertinentes de cada orden. Registra comandos, resultados y limitaciones reales. Consulta [los criterios de calidad](docs/QUALITY-GATES.md).
 - Usa IMPLEMENTADO, VERIFICADO, PENDIENTE DE VERIFICAR, FALLIDO o BLOQUEADO según la evidencia.
 - Actualiza `PROGRESS.md` al cerrar un hito significativo o antes de una interrupción. Incluye cambios, verificaciones, estado Git y siguiente acción.
 - Ante una regresión, investiga y corrige dentro del alcance. Preserva cambios locales y documenta los bloqueos.

@@ -1,6 +1,6 @@
 # MAV · Matrix Algebra Verifier
 
-Estado: referencia arquitectónica del proyecto. M0 está aceptado y M1 está autorizado mediante su orden de trabajo. Los hitos posteriores requieren órdenes específicas. La implementación funcional todavía no se ha iniciado.
+Estado: referencia arquitectónica del proyecto. M0 a M6 están aceptados. M7 está autorizado mediante su orden de trabajo. Los hitos posteriores requieren órdenes específicas.
 
 ## Objetivo y alcance
 
@@ -102,7 +102,7 @@ En el modo de práctica, al seleccionar la posición (1,2) de la inversa se señ
 
 ## Roadmap de referencia
 
-Cada hito tendrá verificaciones y un checkpoint en PROGRESS.md. M0 a M5 están aceptados. M6 cuenta con una orden específica y los hitos posteriores requieren órdenes independientes.
+Cada hito tendrá verificaciones y un checkpoint en PROGRESS.md. M0 a M6 están aceptados. M7 cuenta con una orden específica y los hitos posteriores requieren autorización independiente.
 
 | Hito | Entrega | Evidencia de aceptación |
 |---|---|---|

@@ -1,6 +1,6 @@
 # M6 · Motor matricial JavaScript
 
-Estado — autorizada por el Architect tras auditar M5. Esta orden autoriza únicamente M6.
+Estado — aceptada por el Architect tras auditar M6.
 
 ## Objetivo
 

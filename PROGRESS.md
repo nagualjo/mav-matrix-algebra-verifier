@@ -194,6 +194,6 @@ El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 
 
 En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni publicaciones. El repositorio no tiene un commit base para comparar los archivos sin seguimiento.
 
-## Próxima acción
+## Estado actual
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. M7 está aceptado. Builder espera la orden M8 después del cambio de modelo solicitado por el operador. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+MAV 1.0.0 está publicado en el [repositorio de GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier), con la web y los paquetes verificados en M18. Las limitaciones y comprobaciones pendientes figuran en el [informe de calidad](docs/QUALITY-REPORT.md). Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md) para futuras versiones.

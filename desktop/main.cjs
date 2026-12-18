@@ -6,6 +6,7 @@ const { app, BrowserWindow, net, protocol, session } = require("electron");
 const { resolveWebResource, isAppAddress } = require("./security.cjs");
 
 app.enableSandbox();
+app.setAppUserModelId("io.github.nagualjo.mav");
 app.commandLine.appendSwitch("disable-background-networking");
 app.commandLine.appendSwitch("disable-component-update");
 protocol.registerSchemesAsPrivileged([
@@ -20,6 +21,7 @@ function createWindow() {
     minHeight: 480,
     show: false,
     backgroundColor: "#09090b",
+    icon: path.join(app.getAppPath(), "desktop", "mav.ico"),
     webPreferences: {
       sandbox: true,
       contextIsolation: true,

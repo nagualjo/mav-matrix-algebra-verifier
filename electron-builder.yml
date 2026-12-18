@@ -8,6 +8,7 @@ files:
   - web/**/*
   - package.json
 win:
+  icon: desktop/mav.ico
   target:
     - portable
   artifactName: MAV-${version}-${arch}.${ext}

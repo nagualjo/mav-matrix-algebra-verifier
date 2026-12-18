@@ -109,6 +109,20 @@ async function main() {
     await expect(page.locator("#singular-message")).toBeVisible();
     await page.getByRole("button", { name: "No simétrica" }).click();
     await expect(page.locator("#determinant-value")).toHaveText("5");
+    await page.locator('.matrix-cell[data-kind="inverse"][data-row="0"][data-column="1"]').click();
+    await expect(page.locator("#detail-content")).toContainText("Se eliminan la fila 2 y la columna 1");
+    await expect(page.locator("#detail-content .excluded-cell")).toHaveCount(5);
+    await page.locator("#guide-laplace").click();
+    await page.locator("#guide-next").click();
+    await expect(page.locator("#guide-progress")).toContainText("Paso 2 de 4");
+    await page.getByRole("link", { name: "Práctica" }).click();
+    await page.locator("#mode-exam").click();
+    await expect(page.locator("#practice-feedback")).toBeHidden();
+    await page.getByRole("link", { name: "Simulacro" }).click();
+    await page.locator("#simulation-start").click();
+    await expect(page.locator("#simulation-progress")).toContainText("Pregunta 1 de 8");
+    await page.getByRole("link", { name: "Progreso" }).click();
+    await expect(page.locator("#stats-content")).toBeVisible();
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     assert.equal(await page.evaluate(() => window.open("https://example.invalid") === null), true);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
@@ -121,9 +135,10 @@ async function main() {
       }
     });
     assert.equal(externalFetchBlocked, true);
+    const appAddress = page.url();
     await page.evaluate(() => { window.location.href = "https://example.invalid/"; });
     await sleep(250);
-    assert.equal(page.url(), "mav://app/index.html");
+    assert.equal(page.url(), appAddress);
     if (process.env.MAV_EVIDENCE_PATH) {
       const evidence = {
         executable: path.basename(executable),
@@ -131,6 +146,7 @@ async function main() {
         chromium: browser.version(),
         determinant: await page.locator("#determinant-value").textContent(),
         laboratory: "fractional editing, validation, singularity and restoration",
+        learning: "transposed cofactor, guided Laplace, exam mode, simulation and progress",
         longValues: "exact display and keyboard scrolling verified",
         matrix: matrixCheck,
         rendererOffline: true,

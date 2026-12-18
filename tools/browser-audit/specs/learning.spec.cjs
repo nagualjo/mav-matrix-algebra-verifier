@@ -40,5 +40,23 @@ test("teclado, singularidad y edición no conservan explicaciones obsoletas", as
   await expect(page.locator("#cofactor-detail")).toBeVisible();
   await page.getByLabel("Fila 1, columna 1", { exact: true }).fill("2");
   await expect(page.locator("#cofactor-detail")).toBeHidden();
-  await expect(page.locator("#explorer-empty")).toBeVisible();
+  await expect(page.locator("#guide-empty")).toBeVisible();
+});
+
+test("Sarrus y Laplace avanzan, retroceden y comparan valores exactos", async ({ page }) => {
+  await page.goto(home);
+  await expect(page.locator("#guide-progress")).toContainText("Paso 1 de 7");
+  for (let i = 0; i < 6; i++) await page.locator("#guide-next").click();
+  await expect(page.locator("#guide-step")).toContainText("Laplace = 5");
+  await expect(page.locator("#guide-next")).toBeDisabled();
+  await page.locator("#guide-prev").click();
+  await expect(page.locator("#guide-progress")).toContainText("Paso 6 de 7");
+  await page.locator("#guide-reset").click();
+  await page.locator("#guide-laplace").click();
+  await page.locator("#laplace-row").selectOption("2");
+  await expect(page.locator("#guide-step")).toContainText("fila 3, columna 1");
+  for (let i = 0; i < 3; i++) await page.locator("#guide-next").click();
+  await expect(page.locator("#guide-step")).toContainText("Sarrus = 5");
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations).toEqual([]);
 });

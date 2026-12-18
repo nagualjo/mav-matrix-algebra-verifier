@@ -23,7 +23,37 @@
       determinant, value: kind === "inverse" ? cofactor.divide(determinant) : cofactor };
   }
 
-  const api = Object.freeze({ cofactorDetail });
+  function sarrusSteps(input) {
+    // Validate the complete matrix through the engine, including exact coefficient types.
+    const determinant = matrix.determinantSarrus(input);
+    const values = input.map(row => row.map(value => value instanceof Fraction ? value
+      : typeof value === "bigint" ? new Fraction(value) : Fraction.parse(value)));
+    const terms = [positive, negative].flatMap((group, groupIndex) => group.map(columns => {
+      const positions = columns.map((column, row) => [row, column]);
+      const factors = positions.map(([row, column]) => values[row][column]);
+      const product = factors.reduce((a, b) => a.multiply(b), new Fraction(1n));
+      return { positions, factors, product, sign: groupIndex === 0 ? 1 : -1 };
+    }));
+    const added = terms.slice(0, 3).reduce((sum, term) => sum.add(term.product), new Fraction());
+    const subtracted = terms.slice(3).reduce((sum, term) => sum.add(term.product), new Fraction());
+    return { terms, added, subtracted, determinant };
+  }
+
+  function laplaceSteps(input, row) {
+    const determinant = matrix.determinantLaplace(input, row);
+    const terms = indices.map(column => {
+      const raw = input[row][column];
+      const element = raw instanceof Fraction ? raw : typeof raw === "bigint" ? new Fraction(raw) : Fraction.parse(raw);
+      const minor = matrix.minorMatrix(input, row, column);
+      const minorDeterminant = matrix.minorDeterminant(input, row, column);
+      const sign = new Fraction((row + column) % 2 === 0 ? 1n : -1n);
+      const cofactor = matrix.cofactor(input, row, column);
+      return { row, column, element, minor, minorDeterminant, sign, cofactor, product: element.multiply(cofactor) };
+    });
+    return { terms, determinant };
+  }
+
+  const api = Object.freeze({ cofactorDetail, sarrusSteps, laplaceSteps });
   if (node) module.exports = api;
   else root.MAV = Object.assign(root.MAV || {}, { learning: api });
 }(globalThis));

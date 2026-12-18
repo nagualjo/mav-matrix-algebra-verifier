@@ -114,7 +114,65 @@
     if (event.key === "Escape" && !output.hidden) { event.preventDefault(); closeDetail(); }
   });
 
-  document.addEventListener("mav:pending", () => { snapshot = null; clearSelection(); });
-  document.addEventListener("mav:matrix", event => { snapshot = event.detail; clearSelection(); });
-  renderDetail();
+  function factor(value) { return value.numerator < 0n ? ["(", value, ")"] : [value]; }
+  function expression(parts) { return vLine(parts); }
+  function vLine(parts) {
+    const p = v.element("p", "math-expression");
+    parts.forEach(part => p.append(part instanceof Fraction ? v.number(part) : document.createTextNode(part)));
+    return p;
+  }
+  function renderGuide() {
+    id("guide-sarrus").setAttribute("aria-pressed", String(method === "sarrus"));
+    id("guide-laplace").setAttribute("aria-pressed", String(method === "laplace"));
+    id("laplace-row-label").hidden = method !== "laplace";
+    id("guide-empty").hidden = !!snapshot;
+    id("guide-content").hidden = !snapshot;
+    if (!snapshot) return;
+    const total = method === "sarrus" ? 7 : 4;
+    id("guide-progress").textContent = "Paso " + (step + 1) + " de " + total + " · " + (method === "sarrus" ? "Sarrus" : "Laplace");
+    id("guide-prev").disabled = step === 0;
+    id("guide-next").disabled = step === total - 1;
+    const content = id("guide-step");
+    if (method === "sarrus") {
+      const data = learning.sarrusSteps(snapshot.input);
+      if (step < 6) {
+        const term = data.terms[step];
+        const matrix = v.matrixTable(snapshot.input, "Matriz A y diagonal activa", (td, i, j) => {
+          if (term.positions.some(([r, c]) => r === i && c === j)) td.classList.add(term.sign > 0 ? "positive-cell" : "negative-cell");
+        });
+        content.replaceChildren(block("Diagonal " + (step + 1), line(term.sign > 0 ? "Este producto se suma." : "Este producto se resta."), matrix),
+          block("Producto", expression([...factor(term.factors[0]), " × ", ...factor(term.factors[1]), " × ", ...factor(term.factors[2]), " = ", term.product]),
+            line("Posiciones " + term.positions.map(([r, c]) => coordinates(r, c)).join(", "))));
+      } else {
+        content.replaceChildren(block("Combinar diagonales", expression(["Suma positiva = ", data.added]), expression(["Suma negativa = ", data.subtracted]),
+          expression(["det(A) = ", data.added, " − (", data.subtracted, ") = ", data.determinant])),
+          block("Comprobación", expression(["Laplace = ", learning.laplaceSteps(snapshot.input, row).determinant]), line("Ambos métodos producen el mismo valor exacto.")));
+      }
+    } else {
+      const data = learning.laplaceSteps(snapshot.input, row);
+      if (step < 3) {
+        const t = data.terms[step];
+        const matrix = v.matrixTable(snapshot.input, "Matriz A y fila de expansión", (td, i, j) => {
+          if (i === row) td.classList.add(j === step ? "positive-cell" : "row-cell");
+        });
+        content.replaceChildren(block("Término " + (step + 1), matrix, line("Expansión por la fila " + (row + 1) + ", columna " + (step + 1) + ".")),
+          block("Menor y producto", v.matrixTable(t.minor, "Menor complementario"),
+            expression(["Signo = ", t.sign, " · det(M) = ", t.minorDeterminant]),
+            expression(["C = ", t.cofactor, " · a × C = ", t.element, " × (", t.cofactor, ") = ", t.product])));
+      } else {
+        content.replaceChildren(block("Sumar los términos", expression(["det(A) = ", data.terms[0].product, " + (", data.terms[1].product, ") + (", data.terms[2].product, ") = ", data.determinant])),
+          block("Comprobación", expression(["Sarrus = ", learning.sarrusSteps(snapshot.input).determinant]), line("Ambos métodos producen el mismo valor exacto.")));
+      }
+    }
+  }
+  function setMethod(value) { method = value; step = 0; renderGuide(); }
+  id("guide-sarrus").addEventListener("click", () => setMethod("sarrus"));
+  id("guide-laplace").addEventListener("click", () => setMethod("laplace"));
+  id("laplace-row").addEventListener("change", event => { row = Number(event.target.value); step = 0; renderGuide(); });
+  id("guide-reset").addEventListener("click", () => { step = 0; renderGuide(); });
+  id("guide-prev").addEventListener("click", () => { if (step > 0) step--; renderGuide(); });
+  id("guide-next").addEventListener("click", () => { if (step < (method === "sarrus" ? 6 : 3)) step++; renderGuide(); });
+  document.addEventListener("mav:pending", () => { snapshot = null; step = 0; clearSelection(); renderGuide(); });
+  document.addEventListener("mav:matrix", event => { snapshot = event.detail; step = 0; clearSelection(); renderGuide(); });
+  renderDetail(); renderGuide();
 }());

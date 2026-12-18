@@ -32,3 +32,23 @@ test("every output cell maps to its transposed cofactor and exact minor", () => 
   assert.throws(() => learning.cofactorDetail(cases[0], 0, 0, "other"), RangeError);
   assert.throws(() => learning.cofactorDetail(cases[0], 3, 0, "adjugate"), RangeError);
 });
+
+test("Sarrus diagonals and every Laplace row reproduce the determinant", () => {
+  for (const input of cases) {
+    const s = learning.sarrusSteps(input);
+    assert.equal(s.terms.length, 6);
+    assert.deepEqual(s.terms.map(term => term.sign), [1, 1, 1, -1, -1, -1]);
+    for (const term of s.terms) {
+      assert.equal(new Set(term.positions.map(([r]) => r)).size, 3);
+      assert.equal(new Set(term.positions.map(([, c]) => c)).size, 3);
+      assert.ok(term.factors.reduce((a, b) => a.multiply(b), new Fraction(1n)).equals(term.product));
+    }
+    assert.ok(s.added.subtract(s.subtracted).equals(matrix.determinantSarrus(input)));
+    for (let row = 0; row < 3; row++) {
+      const l = learning.laplaceSteps(input, row);
+      assert.ok(l.terms.reduce((a, t) => a.add(t.product), new Fraction()).equals(s.determinant));
+      assert.ok(l.determinant.equals(s.determinant));
+    }
+  }
+  assert.throws(() => learning.laplaceSteps(cases[0], -1), RangeError);
+});

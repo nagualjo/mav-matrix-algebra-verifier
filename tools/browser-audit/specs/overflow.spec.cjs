@@ -43,9 +43,9 @@ test("una fracción de cien cifras conserva el valor y se desplaza sin partirlo"
   await expect(page.locator("#editor-scroll-hint")).toBeVisible();
   await expect(field(page)).toHaveAttribute("aria-describedby", /editor-scroll-hint/);
   await expect(determinant.getByRole("math")).toHaveAttribute("aria-label", determinantNumerator + " sobre " + denominator);
-  await expect(adjugate.locator("tbody tr").nth(1).locator("td").nth(1).getByRole("math"))
+  await expect(adjugate.locator("tbody tr").nth(1).locator("td").nth(1).locator(".rational"))
     .toHaveAttribute("aria-label", numerator + " sobre " + denominator);
-  await expect(inverse.locator("tbody tr").nth(1).locator("td").nth(1).getByRole("math"))
+  await expect(inverse.locator("tbody tr").nth(1).locator("td").nth(1).locator(".rational"))
     .toHaveAttribute("aria-label", numerator + " sobre " + determinantNumerator);
   for (const [region, hint] of [
     [determinant, "#determinant-scroll-hint"],

@@ -17,7 +17,7 @@ test("el laboratorio local abre sin red y muestra resultados exactos", async ({ 
   await expect(page.getByRole("heading", { name: "Laboratorio de matrices" })).toBeVisible();
   await expect(page.locator("#determinant-value")).toHaveText("5");
   await expect(page.locator("#matrix-kind")).toHaveText("Invertible");
-  await expect(page.locator("#inverse-matrix tbody tr").nth(0).locator("td").nth(1).getByRole("math"))
+  await expect(page.locator("#inverse-matrix tbody tr").nth(0).locator("td").nth(1).locator(".rational"))
     .toHaveAttribute("aria-label", "-2 sobre 5");
   expect(errors).toEqual([]);
 });

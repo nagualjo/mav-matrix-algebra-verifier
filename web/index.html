@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'">
   <meta name="theme-color" content="#09090b">
   <title>MAV · Laboratorio de matrices</title>
   <link rel="stylesheet" href="lab.css">
   <script src="js/fraction.js" defer></script>
   <script src="js/matrix.js" defer></script>
+  <script src="js/learning.js" defer></script>
+  <script src="js/view.js" defer></script>
   <script src="js/lab.js" defer></script>
+  <script src="js/explorer.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al laboratorio</a>
@@ -31,6 +34,7 @@
   </header>
 
   <main id="main" class="page-shell" tabindex="-1">
+    <div id="laboratorio" data-view>
     <div class="page-intro">
       <p class="eyebrow"><span aria-hidden="true"></span>Álgebra lineal</p>
       <h1>Laboratorio de matrices</h1>
@@ -184,6 +188,21 @@
           <p id="empty-description">Los resultados aparecerán al calcular la matriz.</p>
         </div>
       </section>
+    </div>
+    <section id="explorer" class="card learning-card" aria-labelledby="explorer-title">
+      <div class="card-heading">
+        <span class="section-icon" aria-hidden="true">C</span>
+        <div><h2 id="explorer-title">Explorar cofactores</h2><p>Selecciona una celda de la adjunta o la inversa para ver su origen.</p></div>
+      </div>
+      <div class="learning-body">
+        <p id="explorer-instructions" class="learning-hint">Pasa el puntero o usa Tab para explorar. Pulsa una celda para fijarla y Escape para cerrar.</p>
+        <p id="explorer-empty" class="empty-note">Calcula una matriz y elige una celda de los resultados.</p>
+        <div id="cofactor-detail" hidden>
+          <div class="detail-heading"><h3 id="detail-title"></h3><button type="button" id="close-detail" class="text-button">Cerrar explicación</button></div>
+          <div id="detail-content" class="detail-grid"></div>
+        </div>
+      </div>
+    </section>
     </div>
     <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     <footer class="page-footer">

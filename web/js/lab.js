@@ -19,6 +19,8 @@
     singular: ["1", "2", "3", "2", "4", "6", "0", "1", "1"],
   });
   let lastExample = "regular";
+  let snapshot = null;
+  MAV.lab = Object.freeze({ getSnapshot: () => snapshot });
 
   function errorFor(field) {
     return byId(field.id.replace("cell-", "error-"));
@@ -52,6 +54,8 @@
   }
 
   function showPending() {
+    snapshot = null;
+    document.dispatchEvent(new CustomEvent("mav:pending"));
     byId("results-content").hidden = true;
     byId("results-empty").hidden = false;
     byId("result-state").textContent = "Por calcular";
@@ -161,11 +165,26 @@
     head.append(headings);
     table.append(head);
     const body = document.createElement("tbody");
-    for (const row of values) {
+    for (const [i, row] of values.entries()) {
       const tr = document.createElement("tr");
-      for (const value of row) {
+      for (const [j, value] of row.entries()) {
         const td = document.createElement("td");
-        td.append(numberNode(value));
+        td.className = "matrix-cell-host";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "matrix-cell";
+        button.dataset.kind = id;
+        button.dataset.row = String(i);
+        button.dataset.column = String(j);
+        const spoken = value.denominator === 1n ? value.numerator.toString()
+          : value.numerator.toString() + " sobre " + value.denominator.toString();
+        button.setAttribute("aria-label", label + ", fila " + (i + 1) + ", columna " + (j + 1) + ", valor " + spoken);
+        button.setAttribute("aria-pressed", "false");
+        const visual = document.createElement("span");
+        visual.setAttribute("aria-hidden", "true");
+        visual.className = "matrix-cell-value";
+        visual.append(numberNode(value));
+        td.append(visual, button);
         tr.append(td);
       }
       body.append(tr);
@@ -209,6 +228,8 @@
     byId("results-empty").hidden = true;
     byId("result-state").textContent = "Calculada";
     delete byId("result-state").dataset.dirty;
+    snapshot = { input, determinant, singular };
+    document.dispatchEvent(new CustomEvent("mav:matrix", { detail: snapshot }));
     observeOverflow();
     announce(singular ? "Resultados calculados. La matriz es singular." : "Resultados calculados. La matriz es invertible.");
     if (moveFocus) byId("results-title").focus();

@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-M0, M1 y M2 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M3 queda autorizado mediante [la orden de determinantes Python](docs/work-orders/M3-python-determinants.md).
+M0 a M3 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M4 queda autorizado mediante [la orden de inversa Python](docs/work-orders/M4-python-inverse.md).
 
 El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
 
@@ -69,6 +69,13 @@ El ensayo mínimo Android está compilado y probado sin conexión. Los motores, 
 - No se desconectó toda la máquina Windows. La prueba de aislamiento se realizó por proceso y en el navegador. Queda pendiente una prueba en un Windows limpio físicamente desconectado para la distribución final.
 - `npm audit` detectó un aviso alto en `tar`. Tras fijar la versión 8.1.9 y repetir las compilaciones, quedaron 12 avisos moderados de herramientas de desarrollo y ninguno alto o crítico. Véase [la auditoría](docs/DEPENDENCY-AUDIT.md).
 
+## M3 · Determinantes Python
+
+- Se implementaron Sarrus y Laplace para matrices 3×3 con `fractions.Fraction`. Los índices de fila empiezan en cero y se rechazan entradas no exactas y formas inválidas.
+- Python 3.14.5, pytest 9.2.0 y mypy 2.5.0 se verificaron en `.venv`. Las dependencias están fijadas en `requirements-dev.txt`.
+- `pip check`, `python -m pytest -q` y `python -m mypy --strict src` terminaron correctamente. Pasaron 36 casos pytest, incluidos 150 casos racionales generados con semilla fija y contrastados mediante la fórmula de Leibniz.
+- También pasaron las 3 pruebas de Android, 2 de seguridad Windows y 6 de Chromium. M4 queda autorizado para menores, cofactores, adjunta e inversa.
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -77,4 +84,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M3. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M4. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

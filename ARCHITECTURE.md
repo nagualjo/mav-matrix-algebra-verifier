@@ -102,7 +102,7 @@ En el modo de práctica, al seleccionar la posición (1,2) de la inversa se señ
 
 ## Roadmap de referencia
 
-Cada hito tendrá verificaciones y un checkpoint en PROGRESS.md. M0, M1 y M2 están aceptados. M3 cuenta con una orden específica y los hitos posteriores requieren órdenes independientes.
+Cada hito tendrá verificaciones y un checkpoint en PROGRESS.md. M0 a M3 están aceptados. M4 cuenta con una orden específica y los hitos posteriores requieren órdenes independientes.
 
 | Hito | Entrega | Evidencia de aceptación |
 |---|---|---|

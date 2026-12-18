@@ -40,6 +40,25 @@ We plan to share a dependency-free web interface and an exact JavaScript matrix 
 
 ## Local development
 
+### Python reference engine
+
+We use Python 3.11 or newer and `fractions.Fraction` for exact determinants. The Laplace row index starts at zero. From the project root in PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m mypy --strict src
+```
+
+```python
+from fractions import Fraction
+from src.matrix_engine import determinant_laplace, determinant_sarrus
+
+matrix = [[Fraction(1, 2), 0, 0], [0, 2, 0], [0, 0, 3]]
+assert determinant_sarrus(matrix) == determinant_laplace(matrix, row=1) == 3
+```
+
 ### Windows trial
 
 Install Node.js 24 or newer, then run the commands below from the project root in PowerShell. The build creates a portable, unsigned EXE under `dist/windows/`.

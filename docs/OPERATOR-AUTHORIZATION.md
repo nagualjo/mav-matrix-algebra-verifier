@@ -1,19 +1,7 @@
-# Autorización del operador para MAV
+# Autorización operativa de MAV
 
-## Coordinación
+El operador ha cedido al asistente el diseño, la construcción y la auditoría del proyecto. La coordinación con Builder ha quedado retirada por petición expresa.
 
-El operador autorizó expresamente al Architect a comunicarse directamente con Builder, coordinar órdenes, revisar entregas, solicitar correcciones y avanzar por los hitos aprobados del roadmap. También pidió completar el encargo de forma autónoma.
+Se autoriza el uso de herramientas gratuitas locales y las licencias de desarrollo necesarias dentro del alcance de MAV. Se autorizan los commits documentados y los pushes ordinarios de hitos revisados al repositorio público existente.
 
-Las órdenes específicas que el Architect marque como autorizadas en `docs/work-orders/` permiten al Builder ejecutar el hito correspondiente. No se requiere que el operador repita cada orden en el chat de Builder. El Architect revisa la entrega y activa el siguiente hito.
-
-## Herramientas y permisos
-
-El operador autorizó las licencias y permisos necesarios para desarrollar este proyecto. Se permiten herramientas gratuitas locales y permisos de desarrollo dentro del alcance de MAV. Registra las licencias y ubicaciones utilizadas. La autorización no cubre gastos, datos ajenos, cambios de seguridad global ni cambios importantes de arquitectura.
-
-## GitHub
-
-El operador autorizó crear el repositorio público de MAV y subir cada hito auditado con commits documentados. El Architect gestiona los commits y pushes a `main`. Las demás operaciones Git sensibles y los despliegues requieren autorización específica.
-
-## Estado de las órdenes
-
-El estado al inicio de cada hito se confirma en su archivo de orden y en el mensaje del Architect. En caso de conflicto, consulta al Architect sobre la decisión concreta y continúa el trabajo independiente.
+Los cambios importantes de arquitectura, gastos, despliegues, releases públicas y operaciones Git sensibles requieren aprobación específica. Las claves de firma y los exámenes privados permanecen fuera del repositorio.

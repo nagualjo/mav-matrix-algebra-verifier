@@ -1,5 +1,11 @@
 # Auditoría de dependencias
 
+## MAV 1.0.0 · 18 de diciembre de 2026
+
+La auditoría npm informó de 12 avisos moderados y ninguno alto o crítico en las herramientas de empaquetado. Las dependencias de producción de npm y las herramientas de navegador no presentaron avisos. El alcance incluye las dependencias declaradas, sin cubrir por sí solo los binarios de Electron ni Android.
+
+Se conservaron las versiones fijadas y se repitieron la compilación Windows, la compilación Android y las pruebas de ejecución. Seguiremos revisando los avisos al actualizar las herramientas.
+
 ## M2 · 18 de diciembre de 2026
 
 `npm audit` detectó inicialmente un aviso alto en `tar`, utilizado por herramientas de empaquetado. Se fijó `tar` en 8.1.9 mediante `overrides` y se repitieron `npm ci`, las compilaciones Windows y Android y las pruebas de ejecución.

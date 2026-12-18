@@ -1,19 +1,16 @@
 # Publicación de hitos en GitHub
 
-El operador autorizó la creación del repositorio de MAV en la cuenta `nagualjo` y la subida de cada hito revisado. El repositorio público es [nagualjo/mav-matrix-algebra-verifier](https://github.com/nagualjo/mav-matrix-algebra-verifier). El Architect gestiona los commits y pushes después de auditar la entrega del Builder.
+El operador autorizó los commits documentados y los pushes ordinarios de hitos verificados a [nagualjo/mav-matrix-algebra-verifier](https://github.com/nagualjo/mav-matrix-algebra-verifier), en `main`.
 
 ## Antes de publicar
 
-1. Comprueba la raíz, la rama, el estado local y el remoto. Confirma que la cuenta autenticada y el destino corresponden al operador.
-2. Revisa las pruebas y las limitaciones del hito. Registra el resultado y la siguiente acción en `PROGRESS.md`.
-3. Revisa los archivos candidatos y su contenido. Excluye los PDF privados, claves de firma, credenciales, archivos de entorno, rutas personales, SDK y salidas de compilación. Conserva los archivos fuente necesarios para reproducir el hito.
-4. Selecciona los archivos de forma explícita. Inspecciona el contenido preparado para el commit y ejecuta `git diff --cached --check`.
+1. Comprueba la raíz, la rama, el remoto y la revisión remota.
+2. Ejecuta las verificaciones correspondientes y registra sus resultados en `PROGRESS.md`.
+3. Prepara únicamente los archivos del hito. Excluye claves, contraseñas, exámenes privados, herramientas locales y paquetes compilados.
+4. Revisa `git diff --cached --check` y el contenido preparado.
 
 ## Commit y subida
 
-- Redacta el mensaje en inglés con un resumen concreto, por ejemplo `feat(android): add offline packaging trial`. El cuerpo debe explicar los cambios y las verificaciones relevantes cuando aporte contexto.
-- Crea el commit del hito auditado y súbelo a `main`. Comprueba que el remoto apunta al mismo commit y registra cualquier error sin forzar la subida.
-- Si el repositorio ya existe, inspecciona su contenido e historial antes de conectarlo. No sobrescribas trabajo remoto ni uses force push.
-- Si falta autenticación, conserva el trabajo local y comunica el paso de acceso que requiere al operador.
+Usa mensajes descriptivos en inglés. Después del commit, realiza un push ordinario a `main` y comprueba que el remoto apunta a la misma revisión. Si hay cambios remotos inesperados, conserva el trabajo y revisa la situación antes de continuar.
 
-La autorización de subida cubre el repositorio de código. Las releases, Pages, otros despliegues y cambios importantes de configuración requieren autorización específica.
+La activación de Pages, los despliegues, las releases públicas, los cambios de historial y otras operaciones sensibles requieren autorización específica. La [guía de distribución](RELEASE.md) describe el flujo manual de Pages.

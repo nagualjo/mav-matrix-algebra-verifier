@@ -1,10 +1,27 @@
 # Estado y continuidad de MAV
 
-## Estado actual
+## MAV 1.0.0
 
-M0 a M7 están aceptados por el Architect. M8 está preparado y espera el cambio de modelo solicitado por el operador. Véase [la orden del laboratorio visual](docs/work-orders/M7-visual-laboratory.md).
+El operador delegó el diseño, la construcción y la auditoría en el asistente. También autorizó expresamente publicar la web en GitHub Pages y una release pública con la APK firmada, el EXE sin firma Authenticode y sus sumas SHA-256.
 
-Los motores exactos y el primer laboratorio visual están implementados. Los paquetes de prueba Android y Windows se verificaron localmente. Las entregas posteriores quedan sujetas a sus órdenes específicas.
+| Hito | Resultado |
+| --- | --- |
+| M8 | Exploración interactiva de cofactores y transposición mediante ratón, tacto y teclado |
+| M9 | Sarrus y Laplace guiados con comprobación de resultados |
+| M10 | Generador reproducible de ejercicios con validación matemática |
+| M11 | Práctica tipo test y modo examen con respuestas exactas |
+| M12 | Simulacro de ocho preguntas, revisión y puntuación |
+| M13 | Historial local, estadísticas y borrado confirmado |
+| M14 | PWA instalable, caché por versión y actualización sin conexión |
+| M15 | EXE portátil Windows probado con acceso externo bloqueado |
+| M16 | APK firmada, verificación de recursos y arranque en frío sin red |
+| M17 | Documentación, evidencias, verificación automatizada y preparación de publicación |
+
+Las comprobaciones finales superaron 59 casos pytest, mypy estricto, 28 pruebas Node y 42 pruebas de navegador. La auditoría visual y de accesibilidad cubrió escritorio y móvil emulado. Los detalles y límites constan en el [informe de calidad](docs/QUALITY-REPORT.md).
+
+Los paquetes se verificaron en Windows y en un emulador Android 16. El EXE carece de firma Authenticode. La clave privada Android se conserva localmente y requiere una copia de seguridad privada.
+
+La publicación de Pages y de la release se registra tras comprobar sus destinos públicos.
 
 ## Evidencia de M0
 

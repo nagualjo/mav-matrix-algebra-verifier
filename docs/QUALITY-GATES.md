@@ -1,26 +1,24 @@
-# Criterios de calidad y auditoría
+# Criterios de calidad
 
-El Architect revisa cada entrega antes de aceptarla y publicarla. Builder corrige los defectos encontrados y aporta nuevas evidencias. Aplicamos los controles pertinentes al alcance del hito.
+## Matemáticas
 
-## Corrección matemática
-
-- Coeficientes y resultados racionales exactos en Python y JavaScript. Rechazo explícito de entradas inválidas, división por cero y matrices singulares al invertir.
-- Casos conocidos independientes, matrices no simétricas, signos, fracciones, enteros grandes e identidades de la adjunta e inversa.
-- Contraste entre motores mediante casos canónicos y pruebas reproducibles. Revisión de índices y transposición.
+- Conservamos fracciones exactas en Python y JavaScript y rechazamos entradas inválidas.
+- Comprobamos Sarrus, Laplace, menores, cofactores, adjunta e inversa con casos singulares, no simétricos y de gran tamaño.
+- Contrastamos matrices generadas con una expansión independiente y verificamos identidades de la adjunta y la inversa.
+- Validamos semillas, respuestas equivalentes, distractores, puntuaciones y omisiones.
 
 ## Experiencia y accesibilidad
 
-- Diseño coherente en escritorio y móvil, sin desbordamientos ni controles engañosos. Inspección visual de capturas y estados de error.
-- Usamos [WCAG 2.2 nivel AA](https://www.w3.org/TR/WCAG22/) como objetivo. Comprobamos teclado, foco, nombres accesibles, contraste, ampliación, toque y movimiento reducido.
-- Playwright comprueba flujos y tamaños. Las herramientas automáticas de accesibilidad complementan las verificaciones manuales.
+- Comprobamos teclado, foco, toque, contraste, ampliación, movimiento reducido y desplazamiento de valores largos.
+- Usamos [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) como objetivo. Playwright y axe complementan la inspección visual.
+- Revisamos el modo examen, la transposición de índices y la recuperación frente a almacenamiento local no disponible.
 
-## Seguridad y distribución
+## Distribución y seguridad
 
-- Recursos locales, sin solicitudes externas de ejecución. Revisión de CSP, tratamiento de entradas, permisos Android y aislamiento Electron.
-- Compilaciones reproducibles desde archivos de bloqueo. Pruebas del paquete real cuando cambian los recursos o la distribución.
-- Revisamos avisos de dependencias, distinguiendo herramientas de desarrollo y ejecución. Documentamos las excepciones y sus riesgos.
-- PDF privados, claves y archivos locales permanecen fuera de Git. Verificamos los archivos preparados antes de cada publicación.
+- Verificamos recursos locales, CSP, permisos Android, aislamiento Electron y rutas permitidas.
+- Probamos la actualización de la PWA, el uso sin conexión y la conservación de cachés ajenas.
+- Verificamos los paquetes reales, sus firmas cuando corresponde y sus sumas SHA-256.
+- Conservamos las claves, las credenciales y los exámenes privados fuera de Git.
+- Revisamos los avisos de dependencias y documentamos el alcance de la auditoría.
 
-## Decisión
-
-Un fallo funcional, de seguridad relevante o de accesibilidad que impida el uso bloquea la aceptación. Si la evidencia disponible deja una limitación menor, la registramos con su alcance y siguiente acción. No declaramos pruebas que no se hayan ejecutado.
+Un fallo funcional, de seguridad relevante o de accesibilidad que impida el uso bloquea la entrega. Registramos las pruebas realizadas y sus límites en [el informe de calidad](QUALITY-REPORT.md).

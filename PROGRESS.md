@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-M0 a M3 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M4 queda autorizado mediante [la orden de inversa Python](docs/work-orders/M4-python-inverse.md).
+M0 a M4 están **ACCEPTED WITH OBSERVATIONS por el Architect** el 18 de diciembre de 2026. M5 queda autorizado mediante [la orden de fracciones JavaScript](docs/work-orders/M5-javascript-fractions.md).
 
 El ensayo mínimo Android está compilado y probado sin conexión. Los motores, la interfaz completa y las demás entregas siguen pendientes de órdenes posteriores.
 
@@ -76,6 +76,12 @@ El ensayo mínimo Android está compilado y probado sin conexión. Los motores, 
 - `pip check`, `python -m pytest -q` y `python -m mypy --strict src` terminaron correctamente. Pasaron 36 casos pytest, incluidos 150 casos racionales generados con semilla fija y contrastados mediante la fórmula de Leibniz.
 - También pasaron las 3 pruebas de Android, 2 de seguridad Windows y 6 de Chromium. M4 queda autorizado para menores, cofactores, adjunta e inversa.
 
+## M4 · Cofactores e inversa Python
+
+- Se añadieron la matriz menor, su determinante, el cofactor, la adjunta transpuesta y la inversa exacta. `SingularMatrixError` identifica la inversión de matrices singulares.
+- `pytest -q` superó 52 casos, incluidos 150 casos racionales con identidades de adjunta e inversa, índices inválidos y un ejemplo no simétrico con `(A⁻¹)[0][1] = -2/5`.
+- `mypy --strict src` y las 11 pruebas de regresión JavaScript y Chromium terminaron correctamente.
+
 ## Continuidad y límites de M0
 
 El registro previo indicaba que se conservaron cuatro archivos mediante SHA-256 durante el cambio de nombre de la carpeta y que se habían identificado Python, Node.js y Git. No se dispuso de las huellas anteriores ni se repitió esa comprobación histórica. La disponibilidad de herramientas de empaquetado queda para sus hitos. M0 no incluye compilación ni pruebas funcionales.
@@ -84,4 +90,4 @@ En M0 no se realizaron instalaciones, cambios funcionales, commits, pushes ni pu
 
 ## Próxima acción
 
-El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M4. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).
+El repositorio público de [MAV en GitHub](https://github.com/nagualjo/mav-matrix-algebra-verifier) fue creado en la cuenta `nagualjo`. El Architect publica cada hito revisado y comprueba la referencia remota. La siguiente orden es M5. Consulta [el flujo de publicación](docs/GITHUB-WORKFLOW.md).

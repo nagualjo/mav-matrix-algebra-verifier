@@ -59,6 +59,16 @@ matrix = [[Fraction(1, 2), 0, 0], [0, 2, 0], [0, 0, 3]]
 assert determinant_sarrus(matrix) == determinant_laplace(matrix, row=1) == 3
 ```
 
+We also expose `minor_matrix`, `minor_determinant`, `cofactor`, `adjugate` and `inverse`. The inverse raises `SingularMatrixError` for a singular matrix. The adjugate remains available for singular inputs.
+
+```python
+from fractions import Fraction
+from src.matrix_engine import inverse
+
+matrix = [[1, 2, 0], [0, 1, 1], [2, 0, 1]]
+assert inverse(matrix)[0][1] == Fraction(-2, 5)
+```
+
 ### Windows trial
 
 Install Node.js 24 or newer, then run the commands below from the project root in PowerShell. The build creates a portable, unsigned EXE under `dist/windows/`.
